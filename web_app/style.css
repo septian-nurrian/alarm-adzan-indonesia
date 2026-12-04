@@ -512,6 +512,110 @@ select option {
   overflow: hidden;
 }
 
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 18px;
+  background: rgba(255, 255, 255, 0.045);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.table-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.table-toolbar-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text-2);
+}
+
+.friday-day-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(48, 209, 88, 0.2);
+  border: 1px solid rgba(48, 209, 88, 0.45);
+  color: #86EFAC;
+  white-space: nowrap;
+}
+
+.btn-jumat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  color: #DBEAFE;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.btn-jumat-pill:hover {
+  background: rgba(59, 130, 246, 0.28);
+}
+
+.btn-jumat-pill:active {
+  transform: scale(0.97);
+}
+
+.btn-jumat-pill.is-silent {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber-fg);
+}
+
+.jumat-tag {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(48, 209, 88, 0.2);
+  border: 1px solid rgba(48, 209, 88, 0.4);
+  color: #86EFAC;
+  letter-spacing: 0.2px;
+}
+
+.jumat-field {
+  margin-bottom: 11px;
+}
+
+.jumat-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 5px;
+}
+
+.jumat-hint {
+  font-size: 0.75rem;
+  color: var(--text-2);
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  border-radius: 11px;
+  padding: 9px 11px;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
 .table-head {
   display: grid;
   grid-template-columns: 165px 145px 86px 76px 1fr 86px;
@@ -1165,6 +1269,17 @@ select option {
   }
 
   /* Inset Grouped Glass List HP */
+  .table-toolbar {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .table-toolbar-title {
+    font-size: 0.66rem;
+  }
+  .btn-jumat-pill {
+    padding: 5px 10px;
+    font-size: 0.68rem;
+  }
   .table-head {
     display: none;
   }

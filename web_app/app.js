@@ -30,6 +30,13 @@ const IMSAK_PRESETS = [
   "Tarhim Radio Yasmara saja",
   CUSTOM_AUDIO_LABEL
 ];
+const JUMAT_PRESETS = [
+  "Tarhim Yasmara → Adzan Umum",
+  "Tarhim Radio Yasmara saja",
+  "Adzan Umum - Mishary Alafasy",
+  "Adzan Subuh - Mansour Al-Zahrani",
+  CUSTOM_AUDIO_LABEL
+];
 const SOUND_SPEC = Object.fromEntries(SOUND_PRESETS.map((p) => [p.label, p]));
 
 const PRAYER_ITEMS = [
@@ -176,7 +183,36 @@ function formatDateShort(dateStr) {
   return `${pad2(d)} ${BULAN_SHORT[m]} ${y}`;
 }
 
-function tarhimLeadMinutes(pid) { return pid === "subuh" ? 60 : 30; }
+function isFridayDate(dateStr) {
+  if (!dateStr || !dateStr.includes("-")) return false;
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 5;
+}
+
+function isJumatSlot(pid, dateStr = "") {
+  return pid === "dzuhur" && isFridayDate(dateStr);
+}
+
+function getPrayerDisplayName(pid, dateStr = "") {
+  if (isJumatSlot(pid, dateStr)) return "Jumat";
+  return PRAYER_MAP[pid]?.name || pid;
+}
+
+function getEffectiveAlarmCfg(pid, dateStr = "") {
+  if (pid === "jumat") return state.config.jumat;
+  if (isJumatSlot(pid, dateStr) && state.config?.jumat?.useCustom) {
+    return state.config.jumat;
+  }
+  return state.config.alarms[pid];
+}
+
+function tarhimLeadMinutes(pid, dateStr = "") {
+  if (pid === "subuh") return 60;
+  if (pid === "jumat" || (isJumatSlot(pid, dateStr) && state.config?.jumat?.useCustom)) {
+    return Number(state.config?.jumat?.leadMin || 30);
+  }
+  return 30;
+}
 
 function computeTarhimStartHHMM(adzanHHMM, leadMin) {
   if (!adzanHHMM || !adzanHHMM.includes(":")) return "--:--";
@@ -336,6 +372,13 @@ function defaultConfig() {
     volume: 85,
     autoLocation: true,
     muteSchedule: {},
+    jumat: {
+      useCustom: true,
+      enabled: true,
+      leadMin: 30,
+      soundLabel: "Tarhim Yasmara → Adzan Umum",
+      customName: ""
+    },
     alarms
   };
 }
@@ -349,6 +392,7 @@ function loadConfig() {
         if (k in saved) cfg[k] = saved[k];
       }
       if (saved.muteSchedule && typeof saved.muteSchedule === "object") cfg.muteSchedule = saved.muteSchedule;
+      if (saved.jumat && typeof saved.jumat === "object") Object.assign(cfg.jumat, saved.jumat);
       if (saved.alarms && typeof saved.alarms === "object") {
         for (const p of PRAYER_ITEMS) {
           if (saved.alarms[p.id]) Object.assign(cfg.alarms[p.id], saved.alarms[p.id]);
@@ -514,14 +558,14 @@ async function applyDetectedCity(city, note, silent) {
 }
 
 // -------------------- Sinkronisasi Alarm Native Android (APK) --------------------
-function getRowTarhimFile(pid) {
-  if (!TARHIM_PRAYERS.includes(pid)) return null;
-  const spec = SOUND_SPEC[state.config.alarms[pid].soundLabel];
+function getRowTarhimFile(pid, dateStr = state.loadedDateStr) {
+  if (pid !== "jumat" && !TARHIM_PRAYERS.includes(pid)) return null;
+  const spec = SOUND_SPEC[getEffectiveAlarmCfg(pid, dateStr).soundLabel];
   return spec?.tarhim || null;
 }
 
-function getRowAdzanFile(pid) {
-  const label = state.config.alarms[pid].soundLabel;
+function getRowAdzanFile(pid, dateStr = state.loadedDateStr) {
+  const label = getEffectiveAlarmCfg(pid, dateStr).soundLabel;
   const spec = SOUND_SPEC[label];
   if (!spec) return pid === "imsak" ? "imsak_sirine.mp3" : (pid === "subuh" ? "adzan_subuh.mp3" : "adzan_umum.mp3");
   if (pid === "imsak" && !spec.adzan && spec.tarhim) return spec.tarhim;
@@ -547,18 +591,20 @@ function syncNativeAndroidAlarms() {
   for (const [dateStr, sched] of dayPairs) {
     if (!sched) continue;
     for (const p of PRAYER_ITEMS) {
-      if (!state.config.alarms[p.id].enabled) continue;
+      const effCfg = getEffectiveAlarmCfg(p.id, dateStr);
+      if (!effCfg.enabled) continue;
       if (isMutedOn(dateStr, p.id)) continue;
       const hhmm = sched[p.id];
       if (!hhmm || !hhmm.includes(":")) continue;
 
+      const displayName = getPrayerDisplayName(p.id, dateStr);
       const adzanMs = cityTimeToEpochMs(dateStr, hhmm, utc);
-      const tarhimFile = getRowTarhimFile(p.id);
-      const adzanFile = getRowAdzanFile(p.id);
+      const tarhimFile = getRowTarhimFile(p.id, dateStr);
+      const adzanFile = getRowAdzanFile(p.id, dateStr);
 
-      // 1. Jadwal mulai Tarhim (-60m Subuh / -30m lainnya) + auto-stop tepat jam Adzan
+      // 1. Jadwal mulai Tarhim (-60m Subuh / -30m lainnya / khusus Jumat) + auto-stop tepat jam Adzan
       if (tarhimFile) {
-        const leadMs = tarhimLeadMinutes(p.id) * 60 * 1000;
+        const leadMs = tarhimLeadMinutes(p.id, dateStr) * 60 * 1000;
         const tarhimStartMs = adzanMs - leadMs;
         if (tarhimStartMs > nowMs - 30000) {
           events.push({
@@ -566,21 +612,21 @@ function syncNativeAndroidAlarms() {
             triggerAtMs: Math.max(nowMs + 1500, tarhimStartMs),
             action: "start_tarhim",
             prayerId: p.id,
-            prayerName: p.name,
+            prayerName: displayName,
             cityName: `${state.currentCity.kabkota} (${state.currentCity.zona})`,
             hhmm,
             assetFile: tarhimFile,
             volumePct: state.config.volume
           });
         }
-        // Jika baris ini "Tarhim saja" (tanpa Adzan), tetap jadwalkan stop tepat jam Adzan
+        // Jika baris ini "Tarhim saja" (tanpa Adzan, mis. Jumat dengan muadzin langsung), tetap jadwalkan stop tepat jam Adzan
         if (!adzanFile && adzanMs > nowMs) {
           events.push({
             key: `${dateStr}|tarhim_stop|${p.id}`,
             triggerAtMs: adzanMs,
             action: "stop_tarhim",
             prayerId: p.id,
-            prayerName: p.name,
+            prayerName: displayName,
             cityName: state.currentCity.kabkota,
             hhmm,
             assetFile: "",
@@ -596,7 +642,7 @@ function syncNativeAndroidAlarms() {
           triggerAtMs: Math.max(nowMs + 1500, adzanMs),
           action: "start_alarm",
           prayerId: p.id,
-          prayerName: p.name,
+          prayerName: displayName,
           cityName: `${state.currentCity.kabkota} (${state.currentCity.zona})`,
           hhmm,
           assetFile: adzanFile,
@@ -611,19 +657,20 @@ function syncNativeAndroidAlarms() {
 }
 
 // -------------------- Pemutar Audio (Web + Native Android) --------------------
-async function resolveWebAudioSrc(pid, forTarhim = false) {
+async function resolveWebAudioSrc(pid, forTarhim = false, dateStr = state.loadedDateStr) {
   if (forTarhim) {
-    const f = getRowTarhimFile(pid);
+    const f = getRowTarhimFile(pid, dateStr);
     return f ? `./sounds/${f}` : null;
   }
-  const f = getRowAdzanFile(pid);
+  const f = getRowAdzanFile(pid, dateStr);
   if (!f) return null;
   if (f === "__CUSTOM__") {
-    if (state.customObjectUrls[pid]) return state.customObjectUrls[pid];
-    const saved = await CustomAudioStore.get(pid);
+    const storeKey = (pid === "jumat" || (isJumatSlot(pid, dateStr) && state.config?.jumat?.useCustom)) ? "jumat" : pid;
+    if (state.customObjectUrls[storeKey]) return state.customObjectUrls[storeKey];
+    const saved = await CustomAudioStore.get(storeKey);
     if (saved?.blob) {
       const url = URL.createObjectURL(saved.blob);
-      state.customObjectUrls[pid] = url;
+      state.customObjectUrls[storeKey] = url;
       return url;
     }
     return `./sounds/${pid === "imsak" ? "imsak_sirine.mp3" : (pid === "subuh" ? "adzan_subuh.mp3" : "adzan_umum.mp3")}`;
@@ -684,6 +731,7 @@ function prayerSvgIcon(pid) {
   const s = 'width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
   if (pid === "imsak")   return `<svg ${s}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
   if (pid === "subuh")   return `<svg ${s}><path d="M12 2v4"/><path d="m4.93 10.93 2.83 2.83"/><path d="M2 18h20"/><path d="M16 18a4 4 0 0 0-8 0"/><path d="m19.07 10.93-2.83 2.83"/></svg>`;
+  if (pid === "jumat")   return `<svg ${s}><path d="M12 3c-3 3-6 5.5-6 9v8h12v-8c0-3.5-3-6-6-9Z"/><path d="M12 3V1"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/><path d="M3 20h18"/></svg>`;
   if (pid === "dzuhur")  return `<svg ${s}><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
   if (pid === "ashar")   return `<svg ${s}><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M13 18H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.5 11a3.5 3.5 0 0 1-4.5 7Z"/></svg>`;
   if (pid === "maghrib") return `<svg ${s}><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h20"/><path d="M16 18a4 4 0 0 0-8 0"/><path d="m19.07 10.93-2.83 2.83"/></svg>`;
@@ -759,17 +807,161 @@ function syncLocationSelectors() {
   updateHeaderMeta();
 }
 
+function refreshJumatToolbar() {
+  const todayStr = state.loadedDateStr || getCityDateParts(state.currentCity.utc_offset).dateStr;
+  const badge = $("fridayDayBadge");
+  if (badge) badge.classList.toggle("hidden", !isFridayDate(todayStr));
+
+  const btn = $("btnJumatConfig");
+  if (!btn || !state.config?.jumat) return;
+  const j = state.config.jumat;
+  const spec = SOUND_SPEC[j.soundLabel];
+  btn.classList.remove("is-silent");
+  if (!j.useCustom) {
+    btn.textContent = "🕌 Jumat: Ikut Dzuhur ▾";
+  } else if (!j.enabled) {
+    btn.textContent = "🔇 Jumat: Senyap (Muadzin) ▾";
+    btn.classList.add("is-silent");
+  } else if (spec?.tarhim && spec?.adzan) {
+    const leadTxt = Number(j.leadMin) === 60 ? "-1j" : `-${j.leadMin}m`;
+    btn.textContent = `🕌 Jumat: Tarhim ${leadTxt} → Adzan ▾`;
+  } else if (spec?.tarhim && !spec?.adzan) {
+    const leadTxt = Number(j.leadMin) === 60 ? "-1j" : `-${j.leadMin}m`;
+    btn.textContent = `🕌 Jumat: Tarhim ${leadTxt} saja ▾`;
+  } else {
+    btn.textContent = "🕌 Jumat: Adzan saja ▾";
+  }
+}
+
+function openJumatModal() {
+  const j = state.config.jumat;
+  const optsHtml = JUMAT_PRESETS.map((lbl) => {
+    const disp = (lbl === CUSTOM_AUDIO_LABEL && j.customName) ? `📁 ${j.customName}` : lbl;
+    return `<option value="${lbl}" ${j.soundLabel === lbl ? "selected" : ""}>${disp}</option>`;
+  }).join("");
+
+  openModal(`
+    <div class="modal-title">🕌 PENGATURAN KHUSUS ADZAN JUMAT</div>
+    <div class="modal-sub">Berlaku otomatis setiap hari Jumat (jam resmi Kemenag sama dengan Dzuhur)</div>
+
+    <label class="mute-all-row">
+      <input type="checkbox" id="jumatUseCustomCb" ${j.useCustom ? "checked" : ""} />
+      <span>Gunakan pengaturan terpisah khusus Hari Jumat</span>
+    </label>
+
+    <label class="mute-all-row" style="margin-bottom:12px;">
+      <input type="checkbox" id="jumatEnabledCb" ${j.enabled ? "checked" : ""} />
+      <span>Bunyikan alarm otomatis di Hari Jumat (hilangkan centang bila di masjid ada muadzin langsung)</span>
+    </label>
+
+    <div id="jumatOptionsWrap">
+      <div class="jumat-field">
+        <label for="jumatLeadSelect">Mulai Tarhim / Murottal sebelum Jumat:</label>
+        <select id="jumatLeadSelect">
+          <option value="30" ${Number(j.leadMin) === 30 ? "selected" : ""}>30 menit sebelum masuk Jumat (Standar)</option>
+          <option value="45" ${Number(j.leadMin) === 45 ? "selected" : ""}>45 menit sebelum masuk Jumat</option>
+          <option value="60" ${Number(j.leadMin) === 60 ? "selected" : ""}>60 menit (1 jam) sebelum masuk Jumat</option>
+        </select>
+      </div>
+
+      <div class="jumat-field">
+        <label for="jumatSoundSelect">Pilihan Suara Khusus Jumat:</label>
+        <select id="jumatSoundSelect">${optsHtml}</select>
+      </div>
+    </div>
+
+    <div class="jumat-hint">
+      💡 <b>Tip Masjid:</b> Pilih <b>"Tarhim Radio Yasmara saja"</b> jika ingin Tarhim menyala otomatis lalu berhenti tepat saat masuk waktu Jumat (agar muadzin langsung mengumandangkan Adzan Jumat).
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-subtle" id="btnJumatTest">▶ Uji Jumat</button>
+      <button class="btn btn-gold" id="btnJumatSave">Simpan</button>
+    </div>
+  `);
+
+  const syncFields = () => {
+    const active = $("jumatUseCustomCb").checked && $("jumatEnabledCb").checked;
+    $("jumatEnabledCb").disabled = !$("jumatUseCustomCb").checked;
+    $("jumatOptionsWrap").style.opacity = active ? "1" : "0.45";
+    $("jumatLeadSelect").disabled = !active;
+    $("jumatSoundSelect").disabled = !active;
+  };
+  syncFields();
+
+  $("jumatUseCustomCb").onchange = syncFields;
+  $("jumatEnabledCb").onchange = syncFields;
+
+  $("jumatSoundSelect").onchange = (ev) => {
+    if (ev.target.value === CUSTOM_AUDIO_LABEL) {
+      const inp = $("customAudioInput");
+      inp.dataset.pid = "jumat";
+      inp.dataset.reopenJumat = "1";
+      inp.value = "";
+      inp.click();
+    }
+  };
+
+  $("btnJumatTest").onclick = async () => {
+    const chosen = $("jumatSoundSelect").value;
+    const prev = j.soundLabel;
+    j.soundLabel = chosen;
+    const tFile = getRowTarhimFile("jumat");
+    const aFile = getRowAdzanFile("jumat");
+    if (tFile) {
+      const ok = await playAudio(`./sounds/${tFile}`, {
+        kind: "test", prayerId: "dzuhur", nativeAsset: tFile, label: "Uji Tarhim Jumat"
+      });
+      if (ok) setStatus("🔊 Uji Tarhim khusus Hari Jumat sedang diputar", "#38BDF8");
+    } else {
+      const src = await resolveWebAudioSrc("jumat", false);
+      if (src) {
+        const ok = await playAudio(src, {
+          kind: "test", prayerId: "dzuhur", nativeAsset: aFile || "", label: "Uji Adzan Jumat"
+        });
+        if (ok) setStatus("🔊 Uji Adzan khusus Hari Jumat sedang diputar", "#60A5FA");
+      }
+    }
+    j.soundLabel = prev;
+  };
+
+  $("btnJumatSave").onclick = () => {
+    j.useCustom = $("jumatUseCustomCb").checked;
+    j.enabled = $("jumatEnabledCb").checked;
+    j.leadMin = Number($("jumatLeadSelect").value) || 30;
+    const chosen = $("jumatSoundSelect").value;
+    if (chosen !== CUSTOM_AUDIO_LABEL || j.customName) {
+      j.soundLabel = chosen;
+    }
+    saveConfig();
+    refreshJumatToolbar();
+    renderScheduleTable();
+    syncNativeAndroidAlarms();
+    closeModal();
+    if (!j.useCustom) {
+      setStatus("✅ Hari Jumat mengikuti pengaturan Dzuhur biasa.", "#34D399");
+    } else if (!j.enabled) {
+      setStatus("🔇 Pengaturan Jumat disimpan: alarm otomatis senyap setiap hari Jumat.", "#FBBF24");
+    } else {
+      setStatus(`🕌 Pengaturan Jumat disimpan: Tarhim -${j.leadMin}m (${j.soundLabel})`, "#34D399");
+    }
+  };
+}
+
 function renderScheduleTable() {
   const todayStr = state.loadedDateStr || getCityDateParts(state.currentCity.utc_offset).dateStr;
+  refreshJumatToolbar();
   const container = $("scheduleRows");
   container.innerHTML = "";
 
   for (const p of PRAYER_ITEMS) {
-    const pCfg = state.config.alarms[p.id];
+    const isJumatRow = isJumatSlot(p.id, todayStr);
+    const displayName = getPrayerDisplayName(p.id, todayStr);
+    const pCfg = getEffectiveAlarmCfg(p.id, todayStr);
     const hhmm = state.todaySchedule?.[p.id] || "--:--";
-    const tarhimFile = getRowTarhimFile(p.id);
+    const tarhimFile = getRowTarhimFile(p.id, todayStr);
     const mutedToday = isMutedOn(todayStr, p.id);
-    const lead = tarhimLeadMinutes(p.id);
+    const lead = tarhimLeadMinutes(p.id, todayStr);
     const tarhimTxt = tarhimFile
       ? `${computeTarhimStartHHMM(hhmm, lead)} (${lead === 60 ? "-1j" : `-${lead}m`})`
       : "—";
@@ -782,22 +974,29 @@ function renderScheduleTable() {
     if (mutedToday && pCfg.enabled) { alarmClass = "acara"; alarmTxt = "🔇 ACARA"; }
     else if (pCfg.enabled) { alarmClass = "on"; alarmTxt = "● AKTIF"; }
 
-    const presets = p.id === "imsak" ? IMSAK_PRESETS : SOUND_PRESETS.map((x) => x.label);
+    const presets = p.id === "imsak"
+      ? IMSAK_PRESETS
+      : (isJumatRow && state.config.jumat.useCustom ? JUMAT_PRESETS : SOUND_PRESETS.map((x) => x.label));
     const optsHtml = presets.map((lbl) => {
       const disp = (lbl === CUSTOM_AUDIO_LABEL && pCfg.customName) ? `📁 ${pCfg.customName}` : lbl;
       return `<option value="${lbl}" ${pCfg.soundLabel === lbl ? "selected" : ""}>${disp}</option>`;
     }).join("");
 
+    const iconKey = isJumatRow ? "jumat" : p.id;
+    const jumatBadge = (isJumatRow && state.config.jumat.useCustom)
+      ? `<span class="jumat-tag">Khusus Jumat</span>`
+      : "";
+
     row.innerHTML = `
       <div class="p-name">
-        <span class="p-icon-wrap" aria-hidden="true">${prayerSvgIcon(p.id)}</span>
-        <span class="p-name-text"><span>${p.name}</span><span class="next-pill">Selanjutnya</span></span>
+        <span class="p-icon-wrap" aria-hidden="true">${prayerSvgIcon(iconKey)}</span>
+        <span class="p-name-text"><span>${displayName}</span>${jumatBadge}<span class="next-pill">Selanjutnya</span></span>
       </div>
       <div class="p-tarhim ${(!tarhimFile || !pCfg.enabled || mutedToday) ? "dim" : ""}">${tarhimTxt}</div>
       <div class="p-time ${p.id === "imsak" ? "imsak" : ""}">${hhmm}</div>
-      <div class="p-alarm-cell"><button class="btn-alarm ${alarmClass}" data-action="toggle" aria-label="Alarm ${p.name}: ${alarmTxt}" title="Alarm ${p.name}: ${alarmTxt}">${alarmTxt}</button></div>
+      <div class="p-alarm-cell"><button class="btn-alarm ${alarmClass}" data-action="toggle" aria-label="Alarm ${displayName}: ${alarmTxt}" title="Alarm ${displayName}: ${alarmTxt}">${alarmTxt}</button></div>
       <div class="p-sound-cell"><select data-action="sound">${optsHtml}</select></div>
-      <div class="p-test-cell"><button class="btn btn-test" data-action="test" data-pid="${p.id}" aria-label="Uji suara ${p.name}"><span>▶</span><span class="test-lbl">Uji</span></button></div>
+      <div class="p-test-cell"><button class="btn btn-test" data-action="test" data-pid="${p.id}" aria-label="Uji suara ${displayName}"><span>▶</span><span class="test-lbl">Uji</span></button></div>
     `;
 
     row.querySelector('[data-action="toggle"]').addEventListener("click", () => {
@@ -817,7 +1016,8 @@ function renderScheduleTable() {
       const chosen = ev.target.value;
       if (chosen === CUSTOM_AUDIO_LABEL) {
         const inp = $("customAudioInput");
-        inp.dataset.pid = p.id;
+        inp.dataset.pid = (isJumatRow && state.config.jumat.useCustom) ? "jumat" : p.id;
+        inp.dataset.reopenJumat = "";
         inp.value = "";
         inp.click();
         return;
@@ -833,20 +1033,20 @@ function renderScheduleTable() {
         stopAudio();
         return;
       }
-      const tFile = getRowTarhimFile(p.id);
-      const aFile = getRowAdzanFile(p.id);
+      const tFile = getRowTarhimFile(p.id, todayStr);
+      const aFile = getRowAdzanFile(p.id, todayStr);
       if (tFile) {
         const ok = await playAudio(`./sounds/${tFile}`, {
-          kind: "test", prayerId: p.id, nativeAsset: tFile, label: `Uji Tarhim ${p.name}`
+          kind: "test", prayerId: p.id, nativeAsset: tFile, label: `Uji Tarhim ${displayName}`
         });
-        if (ok) setStatus(`🔊 Uji Tarhim ${p.name} (saat jadwal asli otomatis sambung ke Adzan)`, "#38BDF8");
+        if (ok) setStatus(`🔊 Uji Tarhim ${displayName} (saat jadwal asli otomatis sambung ke Adzan)`, "#38BDF8");
       } else {
-        const src = await resolveWebAudioSrc(p.id, false);
+        const src = await resolveWebAudioSrc(p.id, false, todayStr);
         if (!src) return;
         const ok = await playAudio(src, {
-          kind: "test", prayerId: p.id, nativeAsset: aFile || "", label: `Uji ${p.name}`
+          kind: "test", prayerId: p.id, nativeAsset: aFile || "", label: `Uji ${displayName}`
         });
-        if (ok) setStatus(`🔊 Memutar uji suara ${p.name}`, "#60A5FA");
+        if (ok) setStatus(`🔊 Memutar uji suara ${displayName}`, "#60A5FA");
       }
     });
 
@@ -884,7 +1084,9 @@ function setMuteForDate(dateStr, prayers, note = "") {
   syncNativeAndroidAlarms();
 
   if (clean.length) {
-    const lbl = clean.length >= PRAYER_ITEMS.length ? "Semua Waktu" : clean.map((id) => PRAYER_MAP[id].name).join(", ");
+    const lbl = clean.length >= PRAYER_ITEMS.length
+      ? "Semua Waktu"
+      : clean.map((id) => getPrayerDisplayName(id, dateStr)).join(", ");
     setStatus(`🔕 Jadwal acara disimpan: ${formatDateShort(dateStr)} (${lbl} dimatikan)`, "#EAB308");
   } else {
     setStatus(`✅ Alarm pada ${formatDateShort(dateStr)} kembali normal`, "#10B981");
@@ -904,7 +1106,7 @@ function refreshEventBoxes() {
   const b2 = $("btnEvtPrayers");
   if (!selPrayers.length) { b2.textContent = "Semua Aktif ▾"; b2.className = "evt-btn"; }
   else if (selPrayers.length >= PRAYER_ITEMS.length) { b2.textContent = "🔕 Seharian ▾"; b2.className = "evt-btn is-muted"; }
-  else if (selPrayers.length === 1) { b2.textContent = `🔕 ${PRAYER_MAP[selPrayers[0]].name} ▾`; b2.className = "evt-btn is-muted"; }
+  else if (selPrayers.length === 1) { b2.textContent = `🔕 ${getPrayerDisplayName(selPrayers[0], state.selectedEventDateStr)} ▾`; b2.className = "evt-btn is-muted"; }
   else { b2.textContent = `🔕 ${selPrayers.length} Waktu ▾`; b2.className = "evt-btn is-muted"; }
 
   const activeDates = Object.keys(ms).filter((k) => ms[k]?.prayers?.length);
@@ -983,12 +1185,17 @@ function openMuteModal() {
   const ds = state.selectedEventDateStr;
   const entry = state.config.muteSchedule?.[ds] || { prayers: [], note: "" };
   const allChecked = entry.prayers.length >= PRAYER_ITEMS.length;
-  const checks = PRAYER_ITEMS.map((p) => `
-    <label class="mute-check-item">
-      <input type="checkbox" class="mute-cb" value="${p.id}" ${entry.prayers.includes(p.id) ? "checked" : ""} />
-      <span>${p.icon} ${p.name}</span>
-    </label>
-  `).join("");
+  const checks = PRAYER_ITEMS.map((p) => {
+    const isJumat = isJumatSlot(p.id, ds);
+    const lbl = getPrayerDisplayName(p.id, ds);
+    const ic = isJumat ? "🕌" : p.icon;
+    return `
+      <label class="mute-check-item">
+        <input type="checkbox" class="mute-cb" value="${p.id}" ${entry.prayers.includes(p.id) ? "checked" : ""} />
+        <span>${ic} ${lbl}</span>
+      </label>
+    `;
+  }).join("");
 
   openModal(`
     <div class="modal-title">🔕 MATIKAN BUNYI KARENA ACARA</div>
@@ -1027,7 +1234,7 @@ function openEventListModal() {
     ? entries.map(([ds, info]) => {
         const w = info.prayers.length >= PRAYER_ITEMS.length
           ? "Semua Waktu (Seharian)"
-          : info.prayers.map((id) => PRAYER_MAP[id].name).join(", ");
+          : info.prayers.map((id) => getPrayerDisplayName(id, ds)).join(", ");
         const note = info.note ? ` • ${info.note}` : "";
         return `
           <div class="evt-list-item">
@@ -1072,17 +1279,21 @@ function openEventListModal() {
   });
 }
 
-function showAlarmPopup(p, hhmm) {
+function showAlarmPopup(p, hhmm, isJumat = false) {
+  const titleName = isJumat ? "SHOLAT JUMAT" : p.name.toUpperCase();
+  const icon = isJumat ? "🕌" : p.icon;
   const msg = p.id === "imsak"
     ? "Sebentar lagi masuk waktu Subuh. Segera selesaikan sahur dan bersiap beribadah."
-    : p.id === "maghrib"
-      ? "Selamat berbuka puasa & menunaikan Sholat Maghrib.<br/><em>“Dzahabazh zhama’u wabtallatil ‘uruuqu wa tsabatal ajru insyaa Allah.”</em>"
-      : p.id === "subuh"
-        ? "Ash-shalaatu khairum minan-nauum. Selamat menunaikan Sholat Subuh."
-        : `Selamat menunaikan Sholat ${p.name} tepat pada waktunya.`;
+    : isJumat
+      ? "Waktu Sholat Jumat telah masuk. Segera bergegas menuju masjid dan perbanyak shalawat."
+      : p.id === "maghrib"
+        ? "Selamat berbuka puasa & menunaikan Sholat Maghrib.<br/><em>“Dzahabazh zhama’u wabtallatil ‘uruuqu wa tsabatal ajru insyaa Allah.”</em>"
+        : p.id === "subuh"
+          ? "Ash-shalaatu khairum minan-nauum. Selamat menunaikan Sholat Subuh."
+          : `Selamat menunaikan Sholat ${p.name} tepat pada waktunya.`;
   openModal(`
     <div style="text-align:center;">
-      <div class="modal-title" style="font-size:1.2rem;">${p.icon} ${p.id === "imsak" ? "PERINGATAN WAKTU IMSAK" : `WAKTU ${p.name.toUpperCase()} TELAH TIBA`}</div>
+      <div class="modal-title" style="font-size:1.2rem;">${icon} ${p.id === "imsak" ? "PERINGATAN WAKTU IMSAK" : `WAKTU ${titleName} TELAH TIBA`}</div>
       <div class="modal-sub">${state.currentCity.kabkota} • ${hhmm} ${state.currentCity.zona}</div>
       <p style="color:#94A3B8;font-size:0.92rem;margin-bottom:16px;">${msg}</p>
       <button class="btn btn-stop playing" id="btnPopupStop" style="width:100%;padding:12px;">⏹ MATIKAN SUARA ALARM</button>
@@ -1136,7 +1347,7 @@ function tick() {
   if (!isAndroidApp()) {
     // 1. PRIORITAS UTAMA: Hentikan Tarhim tepat saat jam Adzan tiba
     if (state.playingKind === "tarhim" && state.tarhimStopMs > 0 && nowMs >= state.tarhimStopMs) {
-      const pname = PRAYER_MAP[state.playingPrayer]?.name || "";
+      const pname = getPrayerDisplayName(state.playingPrayer, nowParts.dateStr);
       stopAudio(false);
       setStatus(`⏹ Tarhim otomatis berhenti — Waktu ${pname} tiba`);
     }
@@ -1148,26 +1359,30 @@ function tick() {
       if (TARHIM_PRAYERS.includes(p.id)) {
         state.triggeredTarhim.add(`${cityKey}|${nowParts.dateStr}|tarhim|${p.id}|${hhmm}`);
       }
-      if (!state.config.alarms[p.id].enabled || isMutedOn(nowParts.dateStr, p.id)) continue;
-      const aFile = getRowAdzanFile(p.id);
+      const effCfg = getEffectiveAlarmCfg(p.id, nowParts.dateStr);
+      if (!effCfg.enabled || isMutedOn(nowParts.dateStr, p.id)) continue;
+      const aFile = getRowAdzanFile(p.id, nowParts.dateStr);
       if (!aFile) continue;
       const aKey = `${cityKey}|${nowParts.dateStr}|${p.id}|${hhmm}`;
       if (!state.triggeredAdzan.has(aKey)) {
         state.triggeredAdzan.add(aKey);
-        resolveWebAudioSrc(p.id, false).then((src) => {
+        const isJumat = isJumatSlot(p.id, nowParts.dateStr);
+        const dName = getPrayerDisplayName(p.id, nowParts.dateStr);
+        resolveWebAudioSrc(p.id, false, nowParts.dateStr).then((src) => {
           if (src) {
-            playAudio(src, { kind: "alarm", prayerId: p.id, label: `Alarm ${p.name}` });
-            setStatus(`🔔 ALARM ${p.name.toUpperCase()} BERBUNYI (${hhmm})`, "#EAB308");
-            showAlarmPopup(p, hhmm);
+            playAudio(src, { kind: "alarm", prayerId: p.id, label: `Alarm ${dName}` });
+            setStatus(`🔔 ALARM ${dName.toUpperCase()} BERBUNYI (${hhmm})`, "#EAB308");
+            showAlarmPopup(p, hhmm, isJumat);
           }
         });
       }
     }
 
-    // 3. Pemicu Tarhim pra-Adzan (-60m Subuh 1x, -30m Dzuhur/Ashar/Maghrib/Isya)
+    // 3. Pemicu Tarhim pra-Adzan (-60m Subuh 1x, -30m lainnya / khusus Jumat)
     for (const pid of TARHIM_PRAYERS) {
-      if (!state.config.alarms[pid].enabled || isMutedOn(nowParts.dateStr, pid)) continue;
-      const tFile = getRowTarhimFile(pid);
+      const effCfg = getEffectiveAlarmCfg(pid, nowParts.dateStr);
+      if (!effCfg.enabled || isMutedOn(nowParts.dateStr, pid)) continue;
+      const tFile = getRowTarhimFile(pid, nowParts.dateStr);
       if (!tFile) continue;
       const hhmm = state.todaySchedule[pid];
       if (!hhmm || !hhmm.includes(":")) continue;
@@ -1175,7 +1390,7 @@ function tick() {
       if (state.triggeredTarhim.has(tKey)) continue;
 
       const adzanMs = cityTimeToEpochMs(nowParts.dateStr, hhmm, utc);
-      const startMs = adzanMs - tarhimLeadMinutes(pid) * 60 * 1000;
+      const startMs = adzanMs - tarhimLeadMinutes(pid, nowParts.dateStr) * 60 * 1000;
       if (nowMs >= startMs && nowMs < adzanMs) {
         if (state.playingKind === "alarm") continue;
         const elapsedSec = (nowMs - startMs) / 1000;
@@ -1185,12 +1400,13 @@ function tick() {
         }
         state.triggeredTarhim.add(tKey);
         state.tarhimStopMs = adzanMs;
+        const dName = getPrayerDisplayName(pid, nowParts.dateStr);
         playAudio(`./sounds/${tFile}`, {
           kind: "tarhim", prayerId: pid, startSec: elapsedSec <= 60 ? 0 : elapsedSec
         }).then((ok) => {
           if (ok) {
-            const lanjut = getRowAdzanFile(pid) ? " lalu sambung Adzan" : "";
-            setStatus(`🎵 Tarhim Pra-${PRAYER_MAP[pid].name} menyala — berhenti jam ${hhmm}${lanjut}`, "#14B8A6");
+            const lanjut = getRowAdzanFile(pid, nowParts.dateStr) ? " lalu sambung Adzan" : "";
+            setStatus(`🎵 Tarhim Pra-${dName} menyala — berhenti jam ${hhmm}${lanjut}`, "#38BDF8");
           }
         });
         break;
@@ -1204,7 +1420,12 @@ function tick() {
     const hhmm = state.todaySchedule[p.id];
     if (!hhmm || !hhmm.includes(":")) continue;
     const ms = cityTimeToEpochMs(nowParts.dateStr, hhmm, utc);
-    if (ms > nowMs) { nextPid = p.id; nextName = p.name; targetMs = ms; break; }
+    if (ms > nowMs) {
+      nextPid = p.id;
+      nextName = getPrayerDisplayName(p.id, nowParts.dateStr);
+      targetMs = ms;
+      break;
+    }
   }
   if (!targetMs) {
     const imsakTmrw = state.tomorrowSchedule?.imsak || state.todaySchedule.imsak || "04:15";
@@ -1297,6 +1518,8 @@ async function init() {
   $("btnEvtDate").onclick = openCalendarModal;
   $("btnEvtPrayers").onclick = openMuteModal;
   $("btnEvtList").onclick = openEventListModal;
+  const btnJumat = $("btnJumatConfig");
+  if (btnJumat) btnJumat.onclick = openJumatModal;
   $("modalBackdrop").onclick = (e) => { if (e.target === $("modalBackdrop")) closeModal(); };
 
   $("btnAutoLoc").onclick = () => {
@@ -1386,15 +1609,26 @@ async function init() {
   $("customAudioInput").addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     const pid = e.target.dataset.pid;
+    const reopenJumat = e.target.dataset.reopenJumat === "1";
     if (file && pid) {
       await CustomAudioStore.put(pid, file);
       if (state.customObjectUrls[pid]) URL.revokeObjectURL(state.customObjectUrls[pid]);
       state.customObjectUrls[pid] = URL.createObjectURL(file);
-      state.config.alarms[pid].soundLabel = CUSTOM_AUDIO_LABEL;
-      state.config.alarms[pid].customName = file.name;
-      saveConfig();
-      renderScheduleTable();
-      setStatus(`📁 Audio khusus ${PRAYER_MAP[pid].name} disimpan: ${file.name}`, "#EAB308");
+      if (pid === "jumat") {
+        state.config.jumat.soundLabel = CUSTOM_AUDIO_LABEL;
+        state.config.jumat.customName = file.name;
+        saveConfig();
+        refreshJumatToolbar();
+        renderScheduleTable();
+        setStatus(`📁 Audio khusus Hari Jumat disimpan: ${file.name}`, "#FBBF24");
+        if (reopenJumat) openJumatModal();
+      } else {
+        state.config.alarms[pid].soundLabel = CUSTOM_AUDIO_LABEL;
+        state.config.alarms[pid].customName = file.name;
+        saveConfig();
+        renderScheduleTable();
+        setStatus(`📁 Audio khusus ${PRAYER_MAP[pid].name} disimpan: ${file.name}`, "#FBBF24");
+      }
     } else {
       renderScheduleTable();
     }
@@ -1433,7 +1667,9 @@ if (typeof module !== "undefined" && module.exports) {
     calculateOfflineKemenag,
     computeTarhimStartHHMM,
     matchCityFromLocation,
-    tarhimLeadMinutes
+    tarhimLeadMinutes,
+    isFridayDate,
+    getPrayerDisplayName
   };
 } else if (typeof window !== "undefined") {
   window.addEventListener("DOMContentLoaded", init);

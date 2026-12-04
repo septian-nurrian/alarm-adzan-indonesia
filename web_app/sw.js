@@ -1,4 +1,4 @@
-const CACHE_NAME = "alarm-adzan-v4";
+const CACHE_NAME = "alarm-adzan-v5";
 const APP_SHELL = [
   "./",
   "./style.css",
