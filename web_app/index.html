@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B1613" />
+  <meta name="theme-color" content="#090C10" />
   <meta name="description" content="Alarm otomatis Imsak, Tarhim Pra-Adzan, dan Jadwal Sholat Kemenag RI seluruh Indonesia." />
   <title>Alarm Imsak, Tarhim & Jadwal Adzan Indonesia</title>
   <link rel="manifest" href="./manifest.json" />
@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
   <div class="app-shell">
     <!-- BANNER MODE ANDROID / PWA / UNLOCK AUDIO -->
     <div id="topBanner" class="top-banner hidden">
@@ -23,43 +25,58 @@
       </div>
     </div>
 
-    <!-- 1. HEADER + KOTAK 1, 2, 3 -->
+    <!-- 1. LIQUID GLASS HERO + LIVE AUDIO VISUALIZER + KOTAK 1, 2, 3 -->
     <header class="card header-card">
-      <div class="header-top-title">🕌 ALARM IMSAK, TARHIM & JADWAL ADZAN INDONESIA</div>
-      <div class="header-grid">
-        <div class="header-info">
-          <div id="cityBanner" class="city-banner">📍 Memuat wilayah...</div>
-          <div id="dateBanner" class="date-banner">Memuat tanggal...</div>
-          <div id="sourceBanner" class="source-banner">Sumber: Kemenag RI</div>
+      <div class="hero-top-row">
+        <div class="loc-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="cityBanner" class="city-banner">Memuat wilayah...</span>
         </div>
 
-        <!-- KOTAK 1, 2, 3: JADWAL ACARA / MATIKAN ALARM -->
-        <div class="event-trio">
-          <div class="evt-box">
-            <span class="evt-label">1. TANGGAL ACARA</span>
-            <button id="btnEvtDate" class="evt-btn">📅 -- --- ---- ▾</button>
-          </div>
-          <div class="evt-box">
-            <span class="evt-label">2. MATIKAN WAKTU</span>
-            <button id="btnEvtPrayers" class="evt-btn">Semua Aktif ▾</button>
-          </div>
-          <div class="evt-box">
-            <span class="evt-label">3. DAFTAR ACARA</span>
-            <button id="btnEvtList" class="evt-btn">📋 0 Acara</button>
-          </div>
-        </div>
+        <button id="audioVizPill" type="button" class="audio-viz-pill" title="Status audio alarm (klik untuk hentikan saat aktif)">
+          <span class="eq-bars" aria-hidden="true">
+            <i style="--h:8px;--d:0.00s"></i>
+            <i style="--h:17px;--d:0.10s"></i>
+            <i style="--h:12px;--d:0.20s"></i>
+            <i style="--h:20px;--d:0.30s"></i>
+            <i style="--h:14px;--d:0.15s"></i>
+            <i style="--h:18px;--d:0.25s"></i>
+            <i style="--h:10px;--d:0.05s"></i>
+          </span>
+          <span id="audioVizLabel" class="audio-viz-label">SIAGA</span>
+        </button>
+      </div>
 
-        <!-- COUNTDOWN -->
+      <div class="hero-center">
+        <div id="dateBanner" class="date-banner">Memuat tanggal...</div>
+        <div id="liveClock" class="live-clock">00:00:00</div>
+
         <div class="countdown-box">
-          <div id="nextTitle" class="next-title">WAKTU BERIKUTNYA</div>
-          <div id="nextCountdown" class="next-countdown">--:--:--</div>
-          <div id="terbitDhuha" class="terbit-dhuha">Terbit --:-- • Dhuha --:--</div>
+          <span id="nextTitle" class="next-title">WAKTU BERIKUTNYA</span>
+          <span id="nextCountdown" class="next-countdown">--:--:--</span>
         </div>
 
-        <!-- JAM DIGITAL -->
-        <div class="clock-box">
-          <div id="liveClock" class="live-clock">00:00:00</div>
-          <div id="liveZone" class="live-zone">Zona WIB (UTC+7)</div>
+        <div class="hero-meta-row">
+          <span id="terbitDhuha" class="terbit-dhuha">Terbit --:-- • Dhuha --:--</span>
+          <span class="meta-dot">•</span>
+          <span id="liveZone" class="live-zone">Zona WIB (UTC+7)</span>
+        </div>
+        <div id="sourceBanner" class="source-banner">Sumber: Kemenag RI</div>
+      </div>
+
+      <!-- KOTAK 1, 2, 3: JADWAL ACARA / MATIKAN ALARM (iOS Segmented Glass) -->
+      <div class="event-trio">
+        <div class="evt-box">
+          <span class="evt-label">1. TANGGAL ACARA</span>
+          <button id="btnEvtDate" class="evt-btn">📅 -- --- ---- ▾</button>
+        </div>
+        <div class="evt-box">
+          <span class="evt-label">2. MATIKAN WAKTU</span>
+          <button id="btnEvtPrayers" class="evt-btn">Semua Aktif ▾</button>
+        </div>
+        <div class="evt-box">
+          <span class="evt-label">3. DAFTAR ACARA</span>
+          <button id="btnEvtList" class="evt-btn">📋 0 Acara</button>
         </div>
       </div>
     </header>
@@ -68,35 +85,35 @@
     <section class="card loc-card">
       <button id="btnAutoLoc" class="btn btn-teal">📍 LOKASI OTOMATIS</button>
       <div class="loc-field loc-search">
-        <label for="searchCity">🔍 Cari:</label>
+        <label for="searchCity">🔍 Cari</label>
         <input id="searchCity" type="text" list="cityDatalist" placeholder="Ketik kota / kabupaten..." autocomplete="off" />
         <datalist id="cityDatalist"></datalist>
       </div>
       <div class="loc-field">
-        <label for="selectProv">Provinsi:</label>
+        <label for="selectProv">Provinsi</label>
         <select id="selectProv"></select>
       </div>
       <div class="loc-field">
-        <label for="selectCity">Wilayah:</label>
+        <label for="selectCity">Wilayah</label>
         <select id="selectCity"></select>
       </div>
       <button id="btnRefresh" class="btn btn-subtle">⟳ Perbarui</button>
     </section>
 
-    <!-- 3. TABEL JADWAL TERPADU -->
+    <!-- 3. TABEL JADWAL TERPADU (iOS Inset Grouped Glass List) -->
     <main class="card table-card">
       <div class="table-head">
-        <span>WAKTU</span>
+        <span>WAKTU SHOLAT</span>
         <span class="center">TARHIM MULAI</span>
-        <span class="center">JAM ADZAN</span>
+        <span class="center">JAM</span>
         <span class="center">ALARM</span>
         <span>SUARA TARHIM & ADZAN / IMSAK</span>
-        <span class="center">TES</span>
+        <span class="center">UJI</span>
       </div>
       <div id="scheduleRows" class="schedule-rows"></div>
     </main>
 
-    <!-- 4. FOOTER VOLUME & STOP -->
+    <!-- 4. FOOTER VOLUME & STOP (Liquid Glass Audio Pill) -->
     <footer class="card footer-card">
       <div class="volume-wrap">
         <span class="vol-label">🔊 Volume</span>

@@ -680,8 +680,42 @@ function stopAudio(resetStatus = true) {
   }
 }
 
+function prayerSvgIcon(pid) {
+  const s = 'width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  if (pid === "imsak")   return `<svg ${s}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+  if (pid === "subuh")   return `<svg ${s}><path d="M12 2v4"/><path d="m4.93 10.93 2.83 2.83"/><path d="M2 18h20"/><path d="M16 18a4 4 0 0 0-8 0"/><path d="m19.07 10.93-2.83 2.83"/></svg>`;
+  if (pid === "dzuhur")  return `<svg ${s}><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+  if (pid === "ashar")   return `<svg ${s}><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M13 18H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.5 11a3.5 3.5 0 0 1-4.5 7Z"/></svg>`;
+  if (pid === "maghrib") return `<svg ${s}><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h20"/><path d="M16 18a4 4 0 0 0-8 0"/><path d="m19.07 10.93-2.83 2.83"/></svg>`;
+  return `<svg ${s}><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>`;
+}
+
 function updateStopButton(isPlaying) {
-  document.getElementById("btnStopAudio").classList.toggle("playing", isPlaying);
+  const stopBtn = document.getElementById("btnStopAudio");
+  if (stopBtn) stopBtn.classList.toggle("playing", isPlaying);
+
+  const vizPill = document.getElementById("audioVizPill");
+  const vizLabel = document.getElementById("audioVizLabel");
+  if (vizPill) vizPill.classList.toggle("is-playing", isPlaying);
+  if (vizLabel) {
+    if (!isPlaying) {
+      vizLabel.textContent = "SIAGA";
+    } else if (state.playingKind === "tarhim") {
+      vizLabel.textContent = "TARHIM AKTIF";
+    } else if (state.playingKind === "alarm") {
+      vizLabel.textContent = state.playingPrayer === "imsak" ? "IMSAK AKTIF" : "ADZAN AKTIF";
+    } else {
+      vizLabel.textContent = "AUDIO AKTIF";
+    }
+  }
+
+  document.querySelectorAll('.btn-test[data-action="test"]').forEach((btn) => {
+    const activeHere = isPlaying && btn.dataset.pid === state.playingPrayer;
+    btn.classList.toggle("is-playing", activeHere);
+    btn.innerHTML = activeHere
+      ? '<span>■</span><span class="test-lbl">Stop</span>'
+      : '<span>▶</span><span class="test-lbl">Uji</span>';
+  });
 }
 
 if (state.audioEl) {
@@ -706,7 +740,7 @@ function setStatus(text, color = "#94A3B8") {
 function updateHeaderMeta() {
   const c = state.currentCity;
   const autoTag = state.config.autoLocation ? " • Otomatis" : "";
-  $("cityBanner").textContent = `📍 ${c.kabkota}, ${c.provinsi} (${c.zona})${autoTag}`;
+  $("cityBanner").textContent = `${c.kabkota}, ${c.provinsi} (${c.zona})${autoTag}`;
   if (state.loadedDateStr) $("dateBanner").textContent = formatDateIndo(state.loadedDateStr);
   const note = state.locationNote ? ` • ${state.locationNote}` : "";
   $("sourceBanner").textContent = `Sumber: ${state.scheduleSource}${note}`;
@@ -755,12 +789,15 @@ function renderScheduleTable() {
     }).join("");
 
     row.innerHTML = `
-      <div class="p-name"><span>${p.icon}</span><span>${p.name}</span></div>
+      <div class="p-name">
+        <span class="p-icon-wrap" aria-hidden="true">${prayerSvgIcon(p.id)}</span>
+        <span class="p-name-text"><span>${p.name}</span><span class="next-pill">Selanjutnya</span></span>
+      </div>
       <div class="p-tarhim ${(!tarhimFile || !pCfg.enabled || mutedToday) ? "dim" : ""}">${tarhimTxt}</div>
       <div class="p-time ${p.id === "imsak" ? "imsak" : ""}">${hhmm}</div>
-      <div class="p-alarm-cell"><button class="btn-alarm ${alarmClass}" data-action="toggle">${alarmTxt}</button></div>
+      <div class="p-alarm-cell"><button class="btn-alarm ${alarmClass}" data-action="toggle" aria-label="Alarm ${p.name}: ${alarmTxt}" title="Alarm ${p.name}: ${alarmTxt}">${alarmTxt}</button></div>
       <div class="p-sound-cell"><select data-action="sound">${optsHtml}</select></div>
-      <div class="p-test-cell"><button class="btn btn-test" data-action="test">▶ Uji</button></div>
+      <div class="p-test-cell"><button class="btn btn-test" data-action="test" data-pid="${p.id}" aria-label="Uji suara ${p.name}"><span>▶</span><span class="test-lbl">Uji</span></button></div>
     `;
 
     row.querySelector('[data-action="toggle"]').addEventListener("click", () => {
@@ -792,26 +829,31 @@ function renderScheduleTable() {
     });
 
     row.querySelector('[data-action="test"]').addEventListener("click", async () => {
+      if (state.playingKind && state.playingPrayer === p.id) {
+        stopAudio();
+        return;
+      }
       const tFile = getRowTarhimFile(p.id);
       const aFile = getRowAdzanFile(p.id);
       if (tFile) {
         const ok = await playAudio(`./sounds/${tFile}`, {
           kind: "test", prayerId: p.id, nativeAsset: tFile, label: `Uji Tarhim ${p.name}`
         });
-        if (ok) setStatus(`🔊 Uji Tarhim ${p.name} (saat jadwal asli otomatis sambung ke Adzan)`, "#14B8A6");
+        if (ok) setStatus(`🔊 Uji Tarhim ${p.name} (saat jadwal asli otomatis sambung ke Adzan)`, "#38BDF8");
       } else {
         const src = await resolveWebAudioSrc(p.id, false);
         if (!src) return;
         const ok = await playAudio(src, {
           kind: "test", prayerId: p.id, nativeAsset: aFile || "", label: `Uji ${p.name}`
         });
-        if (ok) setStatus(`🔊 Memutar uji suara ${p.name}`, "#EAB308");
+        if (ok) setStatus(`🔊 Memutar uji suara ${p.name}`, "#60A5FA");
       }
     });
 
     container.appendChild(row);
   }
   state.lastNextPid = "";
+  updateStopButton(Boolean(state.playingKind));
 }
 
 // -------------------- Kotak 1, 2, 3: Jadwal Acara --------------------
@@ -999,7 +1041,7 @@ function openEventListModal() {
             </div>
           </div>`;
       }).join("")
-    : `<div style="text-align:center;padding:18px;color:#94A3B8;background:#162E26;border-radius:8px;font-size:0.88rem;">
+    : `<div class="evt-empty">
          Belum ada tanggal acara yang dimatikan.<br/>Pilih tanggal di <b>Kotak 1</b> lalu pilih waktu di <b>Kotak 2</b>.
        </div>`;
 
@@ -1327,6 +1369,19 @@ async function init() {
   });
 
   $("btnStopAudio").onclick = () => stopAudio();
+
+  const vizPill = $("audioVizPill");
+  if (vizPill) {
+    vizPill.onclick = () => {
+      if (state.playingKind) {
+        stopAudio();
+      } else if (!isAndroidApp() && !state.audioUnlocked && !$("btnUnlockAudio").classList.contains("hidden")) {
+        $("btnUnlockAudio").click();
+      } else {
+        setStatus("🔊 Audio SIAGA — equalizer akan bergerak otomatis saat Tarhim, Adzan, atau Uji diputar.", "#34D399");
+      }
+    };
+  }
 
   $("customAudioInput").addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
