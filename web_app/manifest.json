@@ -1,8 +1,9 @@
 {
+  "id": "./",
   "name": "Alarm Imsak, Tarhim & Jadwal Adzan Indonesia",
   "short_name": "Alarm Adzan",
   "description": "Alarm otomatis Imsak, Tarhim Pra-Adzan, dan Jadwal Sholat Kemenag RI seluruh 517 Kota/Kabupaten Indonesia.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
