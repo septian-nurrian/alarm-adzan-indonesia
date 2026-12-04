@@ -24,12 +24,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html,
 body {
   background: var(--bg-main);
   color: var(--text);
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   line-height: 1.4;
   min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 .hidden {
@@ -37,9 +40,10 @@ body {
 }
 
 .app-shell {
+  width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 14px;
+  padding: calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -48,8 +52,9 @@ body {
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px 14px;
+  min-width: 0;
 }
 
 .top-banner {
@@ -62,7 +67,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: #CCFBF1;
 }
 
@@ -72,7 +77,7 @@ body {
   gap: 8px;
 }
 
-/* HEADER */
+/* ==================== HEADER ==================== */
 .header-card {
   border-color: var(--gold);
 }
@@ -80,7 +85,7 @@ body {
 .header-top-title {
   color: var(--gold);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   letter-spacing: 0.3px;
   margin-bottom: 8px;
 }
@@ -92,10 +97,15 @@ body {
   gap: 12px;
 }
 
+.header-info {
+  min-width: 0;
+}
+
 .city-banner {
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--text);
+  word-break: break-word;
 }
 
 .date-banner {
@@ -113,33 +123,38 @@ body {
 /* KOTAK 1, 2, 3 */
 .event-trio {
   display: grid;
-  grid-template-columns: repeat(3, minmax(110px, 1fr));
+  grid-template-columns: repeat(3, minmax(108px, 1fr));
   gap: 6px;
+  min-width: 0;
 }
 
 .evt-box {
   background: var(--bg-row);
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 8px;
   padding: 5px 6px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .evt-label {
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 700;
   color: var(--text-3);
   letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .evt-btn {
   background: var(--bg-input);
   color: var(--text);
   border: none;
-  border-radius: 5px;
-  padding: 6px 8px;
+  border-radius: 6px;
+  padding: 7px 8px;
   font-size: 0.82rem;
   font-weight: 700;
   text-align: left;
@@ -147,6 +162,7 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-height: 34px;
 }
 
 .evt-btn:hover {
@@ -167,24 +183,26 @@ body {
 .countdown-box {
   background: var(--bg-row-next);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 9px;
   padding: 10px 14px;
   text-align: center;
-  min-width: 175px;
+  min-width: 170px;
 }
 
 .next-title {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--gold);
+  letter-spacing: 0.3px;
 }
 
 .next-countdown {
-  font-family: Consolas, "Courier New", monospace;
+  font-family: Consolas, ui-monospace, "SFMono-Regular", monospace;
   font-size: 1.55rem;
   font-weight: 700;
   color: var(--text);
   margin: 2px 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .terbit-dhuha {
@@ -194,25 +212,26 @@ body {
 
 .clock-box {
   text-align: right;
-  min-width: 155px;
+  min-width: 150px;
 }
 
 .live-clock {
-  font-family: Consolas, "Courier New", monospace;
+  font-family: Consolas, ui-monospace, "SFMono-Regular", monospace;
   font-size: 2rem;
   font-weight: 700;
   color: var(--emerald);
   line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .live-zone {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-2);
   margin-top: 2px;
 }
 
-/* LOKASI BAR */
+/* ==================== LOKASI BAR ==================== */
 .loc-card {
   display: flex;
   flex-wrap: wrap;
@@ -225,10 +244,11 @@ body {
   align-items: center;
   gap: 6px;
   flex: 1 1 170px;
+  min-width: 0;
 }
 
 .loc-field label {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-2);
   white-space: nowrap;
@@ -237,13 +257,15 @@ body {
 input[type="text"],
 select {
   width: 100%;
+  min-width: 0;
   background: var(--bg-input);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 7px 10px;
-  font-size: 0.88rem;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
   outline: none;
+  min-height: 38px;
 }
 
 input[type="text"]:focus,
@@ -251,25 +273,31 @@ select:focus {
   border-color: var(--gold);
 }
 
-/* TOMBOL */
+/* ==================== TOMBOL ==================== */
 .btn {
   border: none;
-  border-radius: 6px;
+  border-radius: 7px;
   padding: 8px 12px;
   font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity 0.15s;
+  min-height: 38px;
+  transition: opacity 0.15s, transform 0.08s;
 }
 
 .btn:hover {
-  opacity: 0.9;
+  opacity: 0.92;
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn-sm {
-  padding: 5px 10px;
+  padding: 6px 11px;
   font-size: 0.8rem;
+  min-height: 34px;
 }
 
 .btn-teal {
@@ -309,7 +337,7 @@ select:focus {
   color: #FFFFFF;
 }
 
-/* TABEL JADWAL */
+/* ==================== TABEL JADWAL ==================== */
 .table-head {
   display: grid;
   grid-template-columns: 120px 135px 95px 100px 1fr 82px;
@@ -339,13 +367,15 @@ select:focus {
   gap: 8px;
   background: var(--bg-row);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 9px;
   padding: 9px 10px;
+  min-width: 0;
 }
 
 .prayer-row.is-next {
   background: var(--bg-row-next);
   border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.25);
 }
 
 .p-name {
@@ -354,6 +384,7 @@ select:focus {
   gap: 8px;
   font-size: 1rem;
   font-weight: 700;
+  min-width: 0;
 }
 
 .prayer-row.is-next .p-name {
@@ -361,11 +392,12 @@ select:focus {
 }
 
 .p-tarhim {
-  font-family: Consolas, monospace;
+  font-family: Consolas, ui-monospace, monospace;
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--teal);
   text-align: center;
+  white-space: nowrap;
 }
 
 .p-tarhim.dim {
@@ -373,24 +405,31 @@ select:focus {
 }
 
 .p-time {
-  font-family: Consolas, monospace;
-  font-size: 1.3rem;
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 1.32rem;
   font-weight: 700;
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .p-time.imsak {
   color: var(--gold);
 }
 
+.p-sound-cell {
+  min-width: 0;
+}
+
 .btn-alarm {
   border: none;
-  border-radius: 6px;
+  border-radius: 7px;
   padding: 7px 10px;
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
   width: 100%;
+  min-height: 36px;
+  white-space: nowrap;
 }
 
 .btn-alarm.on {
@@ -408,7 +447,7 @@ select:focus {
   color: var(--amber-fg);
 }
 
-/* FOOTER */
+/* ==================== FOOTER ==================== */
 .footer-card {
   display: flex;
   flex-wrap: wrap;
@@ -426,19 +465,22 @@ select:focus {
 .vol-label {
   font-weight: 700;
   font-size: 0.92rem;
+  white-space: nowrap;
 }
 
 #volumeSlider {
   accent-color: var(--gold);
   width: 150px;
+  height: 28px;
   cursor: pointer;
 }
 
 .vol-pct {
-  font-family: Consolas, monospace;
+  font-family: Consolas, ui-monospace, monospace;
   font-weight: 700;
   color: var(--gold);
   min-width: 44px;
+  text-align: right;
 }
 
 .status-text {
@@ -447,26 +489,26 @@ select:focus {
   flex: 1 1 240px;
 }
 
-/* MODAL POPUP */
+/* ==================== MODAL POPUP ==================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(3, 10, 8, 0.78);
+  background: rgba(3, 10, 8, 0.82);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 14px;
   z-index: 999;
 }
 
 .modal-box {
   background: var(--bg-card);
   border: 2px solid var(--gold);
-  border-radius: 12px;
-  padding: 18px;
+  border-radius: 14px;
+  padding: 16px;
   width: 100%;
   max-width: 420px;
-  max-height: 90vh;
+  max-height: 88vh;
   overflow-y: auto;
 }
 
@@ -497,12 +539,14 @@ select:focus {
   font-weight: 700;
   color: var(--gold);
   font-size: 1rem;
+  text-align: center;
+  flex: 1;
 }
 
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  gap: 5px;
 }
 
 .cal-dow {
@@ -521,9 +565,9 @@ select:focus {
   background: var(--bg-row);
   color: var(--text);
   border: none;
-  border-radius: 6px;
-  padding: 9px 0;
-  font-size: 0.86rem;
+  border-radius: 7px;
+  min-height: 38px;
+  font-size: 0.88rem;
   cursor: pointer;
 }
 
@@ -557,19 +601,20 @@ select:focus {
   margin-top: 12px;
   font-size: 0.78rem;
   color: var(--amber-fg);
+  gap: 8px;
 }
 
 /* CHECKLIST ACARA */
 .mute-all-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   background: var(--bg-row);
-  padding: 9px 10px;
-  border-radius: 7px;
+  padding: 11px 12px;
+  border-radius: 8px;
   color: var(--gold);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   margin-bottom: 10px;
   cursor: pointer;
 }
@@ -577,7 +622,7 @@ select:focus {
 .mute-checks {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 10px;
   margin-bottom: 12px;
 }
 
@@ -585,8 +630,16 @@ select:focus {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
+  min-height: 36px;
   cursor: pointer;
+}
+
+.mute-all-row input[type="checkbox"],
+.mute-check-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--emerald);
 }
 
 .modal-actions {
@@ -599,9 +652,9 @@ select:focus {
 .evt-list-item {
   background: var(--bg-row);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 9px 10px;
-  margin-bottom: 7px;
+  border-radius: 9px;
+  padding: 10px;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -610,6 +663,7 @@ select:focus {
 
 .evt-list-meta {
   font-size: 0.86rem;
+  min-width: 0;
 }
 
 .evt-list-prayers {
@@ -621,67 +675,325 @@ select:focus {
 .evt-list-btns {
   display: flex;
   gap: 6px;
+  flex-shrink: 0;
 }
 
-/* RESPONSIVE HP (ANDROID / IPHONE) */
-@media (max-width: 960px) {
+/* ==================== TABLET (<= 980px) ==================== */
+@media (max-width: 980px) {
   .header-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr auto auto;
   }
   .event-trio {
     grid-column: 1 / -1;
+    order: 4;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 760px) {
+/* ==================== HP ANDROID & IPHONE (<= 720px) ==================== */
+@media (max-width: 720px) {
   .app-shell {
-    padding: 10px;
+    padding: calc(8px + env(safe-area-inset-top)) 10px calc(18px + env(safe-area-inset-bottom));
+    gap: 8px;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .card {
+    padding: 10px 11px;
+    border-radius: 12px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* Banner atas ringkas & tidak meluber */
+  .top-banner {
+    padding: 9px 11px;
+    font-size: 0.78rem;
+    gap: 7px;
+  }
+  .top-banner-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 6px;
+  }
+  .top-banner-actions .btn {
+    width: 100%;
+    text-align: center;
+    padding: 8px 6px;
+    font-size: 0.76rem;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  /* Header HP: Judul -> Kota/Tanggal -> Jam & Countdown berdampingan -> Kotak 1-2-3 */
+  .header-top-title {
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+    line-height: 1.25;
   }
   .header-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
+    align-items: stretch;
   }
+  .header-info {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .city-banner {
+    font-size: 0.94rem;
+  }
+  .date-banner {
+    font-size: 0.82rem;
+  }
+  .source-banner {
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
   .clock-box {
-    text-align: left;
+    order: 2;
+    min-width: 0;
+    background: var(--bg-row);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 6px;
+    text-align: center;
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .live-clock {
+    font-size: 1.38rem;
+  }
+  .live-zone {
+    font-size: 0.7rem;
+    margin-top: 3px;
+  }
+
+  .countdown-box {
+    order: 3;
+    min-width: 0;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .next-title {
+    font-size: 0.66rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .next-countdown {
+    font-size: 1.32rem;
+  }
+  .terbit-dhuha {
+    font-size: 0.65rem;
+  }
+
+  /* Kotak 1, 2, 3 pas 3 kolom rapi tanpa overflow & tanpa terpotong di 360px-430px */
+  .event-trio {
+    order: 4;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr) minmax(0, 0.84fr);
+    gap: 5px;
+  }
+  .evt-box {
+    padding: 5px 4px;
+    gap: 3px;
+  }
+  .evt-label {
+    font-size: 0.56rem;
+    letter-spacing: 0;
+    text-align: center;
+  }
+  .evt-btn {
+    padding: 6px 3px;
+    font-size: 0.69rem;
+    text-align: center;
+    min-height: 34px;
+    width: 100%;
+  }
+
+  /* Bar Lokasi HP: Baris 1 (Otomatis + Perbarui), Baris 2 (Cari), Baris 3 (Provinsi + Wilayah) */
+  .loc-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: end;
+  }
+  #btnAutoLoc {
+    grid-row: 1;
+    grid-column: 1;
+    width: 100%;
+    font-size: 0.76rem;
+    padding: 9px 6px;
+  }
+  #btnRefresh {
+    grid-row: 1;
+    grid-column: 2;
+    width: 100%;
+    font-size: 0.78rem;
+    padding: 9px 6px;
+  }
+  .loc-search {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .loc-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    min-width: 0;
+  }
+  .loc-field label {
+    font-size: 0.72rem;
+    color: var(--text-3);
+  }
+  input[type="text"],
+  select {
+    font-size: 14px;
+    padding: 8px 8px;
+    min-height: 38px;
+    max-width: 100%;
+  }
+
+  /* Kartu Jadwal HP: Padat 2 baris per waktu sholat, ramah jari */
+  .table-card {
+    padding: 9px;
   }
   .table-head {
     display: none;
   }
+  .schedule-rows {
+    gap: 7px;
+    margin-top: 0;
+  }
   .prayer-row {
-    grid-template-columns: 1fr auto;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) auto 76px;
+    grid-template-areas:
+      "name   time   alarm"
+      "tarhim tarhim alarm"
+      "sound  sound  test";
+    gap: 5px 7px;
+    padding: 9px 9px;
+    border-radius: 10px;
   }
   .p-name {
-    grid-column: 1;
+    grid-area: name;
+    font-size: 0.96rem;
+    gap: 6px;
   }
   .p-time {
-    grid-column: 2;
+    grid-area: time;
+    font-size: 1.2rem;
     text-align: right;
   }
-  .p-tarhim {
-    grid-column: 1;
-    text-align: left;
-    font-size: 0.82rem;
-  }
   .p-alarm-cell {
-    grid-column: 2;
+    grid-area: alarm;
+    width: 76px;
+  }
+  .btn-alarm {
+    padding: 7px 6px;
+    font-size: 0.72rem;
+    min-height: 36px;
+  }
+  .p-tarhim {
+    grid-area: tarhim;
+    text-align: left;
+    font-size: 0.74rem;
+    margin-top: -3px;
+  }
+  .p-tarhim.dim {
+    display: none;
+  }
+  .p-tarhim:not(.dim)::before {
+    content: "Tarhim ";
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 600;
+    opacity: 0.85;
   }
   .p-sound-cell {
-    grid-column: 1 / -1;
+    grid-area: sound;
+    min-width: 0;
+  }
+  .p-sound-cell select {
+    font-size: 0.8rem;
+    padding: 7px 6px;
+    min-height: 36px;
+    width: 100%;
+    max-width: 100%;
   }
   .p-test-cell {
-    grid-column: 1 / -1;
+    grid-area: test;
+    width: 76px;
   }
   .p-test-cell .btn {
     width: 100%;
+    min-height: 36px;
+    padding: 7px 6px;
+    font-size: 0.78rem;
   }
+
+  /* Footer HP */
   .footer-card {
     flex-direction: column;
     align-items: stretch;
+    gap: 9px;
+  }
+  .volume-wrap {
+    width: 100%;
+  }
+  #volumeSlider {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .status-text {
+    flex: none;
+    font-size: 0.78rem;
+    text-align: center;
   }
   .btn-stop {
     width: 100%;
+    min-height: 44px;
+    font-size: 0.92rem;
+  }
+
+  /* Modal di HP */
+  .modal-box {
+    padding: 14px;
+    max-width: 96vw;
+  }
+  .cal-day {
+    min-height: 40px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Layar HP ekstra kecil (<= 360px) */
+@media (max-width: 365px) {
+  .live-clock {
+    font-size: 1.24rem;
+  }
+  .next-countdown {
+    font-size: 1.18rem;
+  }
+  .evt-btn {
+    font-size: 0.64rem;
+    padding: 5px 2px;
+  }
+  .prayer-row {
+    grid-template-columns: minmax(0, 1fr) auto 68px;
+  }
+  .p-alarm-cell,
+  .p-test-cell {
+    width: 68px;
+  }
+  .p-time {
+    font-size: 1.1rem;
   }
 }
