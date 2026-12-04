@@ -1,6 +1,4 @@
-import { defineConfig } from "cf/config";
-
-export default defineConfig({
+export default {
   accountId: "7392a5094059a385557b4fb7e3136c39",
   worker: {
     name: "red-wood-de03",
@@ -17,4 +15,4 @@ export default defineConfig({
       },
     },
   },
-});
+};
