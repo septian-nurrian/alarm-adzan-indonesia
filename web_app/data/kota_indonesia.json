@@ -1,0 +1,3621 @@
+[
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Barat",
+    "id_myquran": "0101",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Barat Daya",
+    "id_myquran": "0102",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Besar",
+    "id_myquran": "0103",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Jaya",
+    "id_myquran": "0104",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Selatan",
+    "id_myquran": "0105",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Singkil",
+    "id_myquran": "0106",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Tamiang",
+    "id_myquran": "0107",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Tengah",
+    "id_myquran": "0108",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Tenggara",
+    "id_myquran": "0109",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Timur",
+    "id_myquran": "0110",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Aceh Utara",
+    "id_myquran": "0111",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Bener Meriah",
+    "id_myquran": "0112",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Bireuen",
+    "id_myquran": "0113",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Gayo Lues",
+    "id_myquran": "0114",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Nagan Raya",
+    "id_myquran": "0115",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Pidie",
+    "id_myquran": "0116",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Pidie Jaya",
+    "id_myquran": "0117",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kab. Simeulue",
+    "id_myquran": "0118",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kota Banda Aceh",
+    "id_myquran": "0119",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kota Langsa",
+    "id_myquran": "0120",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kota Lhokseumawe",
+    "id_myquran": "0121",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kota Sabang",
+    "id_myquran": "0122",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Aceh",
+    "kabkota": "Kota Subulussalam",
+    "id_myquran": "0123",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bali",
+    "kabkota": "Kab. Badung",
+    "id_myquran": "1701",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Bali",
+    "kabkota": "Kab. Bangli",
+    "id_myquran": "1702",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Bali",
+    "kabkota": "Kab. Buleleng",
+    "id_myquran": "1703",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Bali",
+    "kabkota": "Kab. Gianyar",
+    "id_myquran": "1704",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Bali",
+    "kabkota": "Kab. Jembrana",
+    "id_myquran": "1705",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Bali",
+    "kabkota": "Kab. Karangasem",
+    "id_myquran": "1706",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Bali",
+    "kabkota": "Kab. Klungkung",
+    "id_myquran": "1707",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Bali",
+    "kabkota": "Kab. Tabanan",
+    "id_myquran": "1708",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Bali",
+    "kabkota": "Kota Denpasar",
+    "id_myquran": "1709",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Banten",
+    "kabkota": "Kab. Lebak",
+    "id_myquran": "1101",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Banten",
+    "kabkota": "Kab. Pandeglang",
+    "id_myquran": "1102",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Banten",
+    "kabkota": "Kab. Serang",
+    "id_myquran": "1103",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Banten",
+    "kabkota": "Kab. Tangerang",
+    "id_myquran": "1104",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Banten",
+    "kabkota": "Kota Cilegon",
+    "id_myquran": "1105",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Banten",
+    "kabkota": "Kota Serang",
+    "id_myquran": "1106",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Banten",
+    "kabkota": "Kota Tangerang",
+    "id_myquran": "1107",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Banten",
+    "kabkota": "Kota Tangerang Selatan",
+    "id_myquran": "1108",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bengkulu",
+    "kabkota": "Kab. Bengkulu Selatan",
+    "id_myquran": "0701",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bengkulu",
+    "kabkota": "Kab. Bengkulu Tengah",
+    "id_myquran": "0702",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bengkulu",
+    "kabkota": "Kab. Bengkulu Utara",
+    "id_myquran": "0703",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bengkulu",
+    "kabkota": "Kab. Kaur",
+    "id_myquran": "0704",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bengkulu",
+    "kabkota": "Kab. Kepahiang",
+    "id_myquran": "0705",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bengkulu",
+    "kabkota": "Kab. Lebong",
+    "id_myquran": "0706",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bengkulu",
+    "kabkota": "Kab. Mukomuko",
+    "id_myquran": "0707",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bengkulu",
+    "kabkota": "Kab. Rejang Lebong",
+    "id_myquran": "0708",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bengkulu",
+    "kabkota": "Kab. Seluma",
+    "id_myquran": "0709",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Bengkulu",
+    "kabkota": "Kota Bengkulu",
+    "id_myquran": "0710",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "D.I. Yogyakarta",
+    "kabkota": "Kab. Bantul",
+    "id_myquran": "1501",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "D.I. Yogyakarta",
+    "kabkota": "Kab. Gunungkidul",
+    "id_myquran": "1502",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "D.I. Yogyakarta",
+    "kabkota": "Kab. Kulon Progo",
+    "id_myquran": "1503",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "D.I. Yogyakarta",
+    "kabkota": "Kab. Sleman",
+    "id_myquran": "1504",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "D.I. Yogyakarta",
+    "kabkota": "Kota Yogyakarta",
+    "id_myquran": "1505",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "DKI Jakarta",
+    "kabkota": "Kab. Kepulauan Seribu",
+    "id_myquran": "1302",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "DKI Jakarta",
+    "kabkota": "Kota Jakarta",
+    "id_myquran": "1301",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Gorontalo",
+    "kabkota": "Kab. Boalemo",
+    "id_myquran": "2501",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Gorontalo",
+    "kabkota": "Kab. Bone Bolango",
+    "id_myquran": "2502",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Gorontalo",
+    "kabkota": "Kab. Gorontalo",
+    "id_myquran": "2503",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Gorontalo",
+    "kabkota": "Kab. Gorontalo Utara",
+    "id_myquran": "2504",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Gorontalo",
+    "kabkota": "Kab. Pahuwato",
+    "id_myquran": "",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Gorontalo",
+    "kabkota": "Kota Gorontalo",
+    "id_myquran": "2506",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kab. Batanghari",
+    "id_myquran": "0601",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kab. Bungo",
+    "id_myquran": "0602",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kab. Kerinci",
+    "id_myquran": "0603",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kab. Merangin",
+    "id_myquran": "0604",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kab. Muaro Jambi",
+    "id_myquran": "0605",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kab. Sarolangun",
+    "id_myquran": "0606",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kab. Tanjung Jabung Barat",
+    "id_myquran": "0607",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kab. Tanjung Jabung Timur",
+    "id_myquran": "0608",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kab. Tebo",
+    "id_myquran": "0609",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kota Jambi",
+    "id_myquran": "0610",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jambi",
+    "kabkota": "Kota Sungai Penuh",
+    "id_myquran": "0611",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Bandung",
+    "id_myquran": "1201",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Bandung Barat",
+    "id_myquran": "1202",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Bekasi",
+    "id_myquran": "1203",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Bogor",
+    "id_myquran": "1204",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Ciamis",
+    "id_myquran": "1205",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Cianjur",
+    "id_myquran": "1206",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Cirebon",
+    "id_myquran": "1207",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Garut",
+    "id_myquran": "1208",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Indramayu",
+    "id_myquran": "1209",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Karawang",
+    "id_myquran": "1210",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Kuningan",
+    "id_myquran": "1211",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Majalengka",
+    "id_myquran": "1212",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Pangandaran",
+    "id_myquran": "1213",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Purwakarta",
+    "id_myquran": "1214",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Subang",
+    "id_myquran": "1215",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Sukabumi",
+    "id_myquran": "1216",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Sumedang",
+    "id_myquran": "1217",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kab. Tasikmalaya",
+    "id_myquran": "1218",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kota Bandung",
+    "id_myquran": "1219",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kota Banjar",
+    "id_myquran": "1220",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kota Bekasi",
+    "id_myquran": "1221",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kota Bogor",
+    "id_myquran": "1222",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kota Cimahi",
+    "id_myquran": "1223",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kota Cirebon",
+    "id_myquran": "1224",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kota Depok",
+    "id_myquran": "1225",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kota Sukabumi",
+    "id_myquran": "1226",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Barat",
+    "kabkota": "Kota Tasikmalaya",
+    "id_myquran": "1227",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Banjarnegara",
+    "id_myquran": "1401",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Banyumas",
+    "id_myquran": "1402",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Batang",
+    "id_myquran": "1403",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Blora",
+    "id_myquran": "1404",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Boyolali",
+    "id_myquran": "1405",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Brebes",
+    "id_myquran": "1406",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Cilacap",
+    "id_myquran": "1407",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Demak",
+    "id_myquran": "1408",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Grobogan",
+    "id_myquran": "1409",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Jepara",
+    "id_myquran": "1410",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Karanganyar",
+    "id_myquran": "1411",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Kebumen",
+    "id_myquran": "1412",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Kendal",
+    "id_myquran": "1413",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Klaten",
+    "id_myquran": "1414",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Kudus",
+    "id_myquran": "1415",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Magelang",
+    "id_myquran": "1416",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Pati",
+    "id_myquran": "1417",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Pekalongan",
+    "id_myquran": "1418",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Pemalang",
+    "id_myquran": "1419",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Purbalingga",
+    "id_myquran": "1420",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Purworejo",
+    "id_myquran": "1421",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Rembang",
+    "id_myquran": "1422",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Semarang",
+    "id_myquran": "1423",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Sragen",
+    "id_myquran": "1424",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Sukoharjo",
+    "id_myquran": "1425",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Tegal",
+    "id_myquran": "1426",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Temanggung",
+    "id_myquran": "1427",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Wonogiri",
+    "id_myquran": "1428",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kab. Wonosobo",
+    "id_myquran": "1429",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kota Magelang",
+    "id_myquran": "1430",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kota Pekalongan",
+    "id_myquran": "1431",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kota Salatiga",
+    "id_myquran": "1432",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kota Semarang",
+    "id_myquran": "1433",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kota Surakarta",
+    "id_myquran": "1434",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Tengah",
+    "kabkota": "Kota Tegal",
+    "id_myquran": "1435",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Bangkalan",
+    "id_myquran": "1601",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Banyuwangi",
+    "id_myquran": "1602",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Blitar",
+    "id_myquran": "1603",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Bojonegoro",
+    "id_myquran": "1604",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Bondowoso",
+    "id_myquran": "1605",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Gresik",
+    "id_myquran": "1606",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Jember",
+    "id_myquran": "1607",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Jombang",
+    "id_myquran": "1608",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Kediri",
+    "id_myquran": "1609",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Lamongan",
+    "id_myquran": "1610",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Lumajang",
+    "id_myquran": "1611",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Madiun",
+    "id_myquran": "1612",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Magetan",
+    "id_myquran": "1613",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Malang",
+    "id_myquran": "1614",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Mojokerto",
+    "id_myquran": "1615",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Nganjuk",
+    "id_myquran": "1616",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Ngawi",
+    "id_myquran": "1617",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Pacitan",
+    "id_myquran": "1618",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Pamekasan",
+    "id_myquran": "1619",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Pasuruan",
+    "id_myquran": "1620",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Ponorogo",
+    "id_myquran": "1621",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Probolinggo",
+    "id_myquran": "1622",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Sampang",
+    "id_myquran": "1623",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Sidoarjo",
+    "id_myquran": "1624",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Situbondo",
+    "id_myquran": "1625",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Sumenep",
+    "id_myquran": "1626",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Trenggalek",
+    "id_myquran": "1627",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Tuban",
+    "id_myquran": "1628",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kab. Tulungagung",
+    "id_myquran": "1629",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kota Batu",
+    "id_myquran": "1630",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kota Blitar",
+    "id_myquran": "1631",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kota Kediri",
+    "id_myquran": "1632",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kota Madiun",
+    "id_myquran": "1633",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kota Malang",
+    "id_myquran": "1634",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kota Mojokerto",
+    "id_myquran": "1635",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kota Pasuruan",
+    "id_myquran": "1636",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kota Probolinggo",
+    "id_myquran": "1637",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Jawa Timur",
+    "kabkota": "Kota Surabaya",
+    "id_myquran": "1638",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Bengkayang",
+    "id_myquran": "2001",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Kapuas Hulu",
+    "id_myquran": "2002",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Kayong Utara",
+    "id_myquran": "2003",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Ketapang",
+    "id_myquran": "2004",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Kubu Raya",
+    "id_myquran": "2005",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Landak",
+    "id_myquran": "2006",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Melawi",
+    "id_myquran": "2007",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Mempawah",
+    "id_myquran": "2008",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Sambas",
+    "id_myquran": "2009",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Sanggau",
+    "id_myquran": "2010",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Sekadau",
+    "id_myquran": "2011",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kab. Sintang",
+    "id_myquran": "2012",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kota Pontianak",
+    "id_myquran": "2013",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Barat",
+    "kabkota": "Kota Singkawang",
+    "id_myquran": "2014",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Balangan",
+    "id_myquran": "2101",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Banjar",
+    "id_myquran": "2102",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Barito Kuala",
+    "id_myquran": "2103",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Hulu Sungai Selatan",
+    "id_myquran": "2104",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Hulu Sungai Tengah",
+    "id_myquran": "2105",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Hulu Sungai Utara",
+    "id_myquran": "2106",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Kotabaru",
+    "id_myquran": "2107",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Tabalong",
+    "id_myquran": "2108",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Tanah Bumbu",
+    "id_myquran": "2109",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Tanah Laut",
+    "id_myquran": "2110",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kab. Tapin",
+    "id_myquran": "2111",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kota Banjarbaru",
+    "id_myquran": "2112",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Selatan",
+    "kabkota": "Kota Banjarmasin",
+    "id_myquran": "2113",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Barito Selatan",
+    "id_myquran": "2201",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Barito Timur",
+    "id_myquran": "2202",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Barito Utara",
+    "id_myquran": "2203",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Gunung Mas",
+    "id_myquran": "2204",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Kapuas",
+    "id_myquran": "2205",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Katingan",
+    "id_myquran": "2206",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Kotawaringin Barat",
+    "id_myquran": "2207",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Kotawaringin Timur",
+    "id_myquran": "2208",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Lamandau",
+    "id_myquran": "2209",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Murung Raya",
+    "id_myquran": "2210",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Pulang Pisau",
+    "id_myquran": "2211",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Seruyan",
+    "id_myquran": "2213",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kab. Sukamara",
+    "id_myquran": "2212",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Tengah",
+    "kabkota": "Kota Palangkaraya",
+    "id_myquran": "2214",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kalimantan Timur",
+    "kabkota": "Kab. Berau",
+    "id_myquran": "2301",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Timur",
+    "kabkota": "Kab. Kutai Barat",
+    "id_myquran": "2302",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Timur",
+    "kabkota": "Kab. Kutai Kartanegara",
+    "id_myquran": "2303",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Timur",
+    "kabkota": "Kab. Kutai Timur",
+    "id_myquran": "2304",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Timur",
+    "kabkota": "Kab. Mahakam ULU",
+    "id_myquran": "2305",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Timur",
+    "kabkota": "Kab. Paser",
+    "id_myquran": "2306",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Timur",
+    "kabkota": "Kab. Penajam Paser Utara",
+    "id_myquran": "2307",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Timur",
+    "kabkota": "Kota Balikpapan",
+    "id_myquran": "2308",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Timur",
+    "kabkota": "Kota Bontang",
+    "id_myquran": "2309",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Timur",
+    "kabkota": "Kota Samarinda",
+    "id_myquran": "2310",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Utara",
+    "kabkota": "Kab. Bulungan",
+    "id_myquran": "2401",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Utara",
+    "kabkota": "Kab. Malinau",
+    "id_myquran": "2402",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Utara",
+    "kabkota": "Kab. Nunukan",
+    "id_myquran": "2403",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Utara",
+    "kabkota": "Kab. Tana Tidung",
+    "id_myquran": "2404",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kalimantan Utara",
+    "kabkota": "Kota Tarakan",
+    "id_myquran": "2405",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Kepulauan Bangka Belitung",
+    "kabkota": "Kab. Bangka",
+    "id_myquran": "0901",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Bangka Belitung",
+    "kabkota": "Kab. Bangka Barat",
+    "id_myquran": "0902",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Bangka Belitung",
+    "kabkota": "Kab. Bangka Selatan",
+    "id_myquran": "0903",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Bangka Belitung",
+    "kabkota": "Kab. Bangka Tengah",
+    "id_myquran": "0904",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Bangka Belitung",
+    "kabkota": "Kab. Belitung",
+    "id_myquran": "0905",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Bangka Belitung",
+    "kabkota": "Kab. Belitung Timur",
+    "id_myquran": "0906",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Bangka Belitung",
+    "kabkota": "Kota Pangkal Pinang",
+    "id_myquran": "0907",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Kab. Bintan",
+    "id_myquran": "0501",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Kab. Karimun",
+    "id_myquran": "0502",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Kab. Kepulauan Anambas",
+    "id_myquran": "0503",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Kab. Lingga",
+    "id_myquran": "0504",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Kab. Natuna",
+    "id_myquran": "0505",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Kota Batam",
+    "id_myquran": "0506",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Kota Tanjung Pinang",
+    "id_myquran": "0507",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Pekajang Kab. Lingga",
+    "id_myquran": "0509",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Pulau Laut Kab. Natuna",
+    "id_myquran": "0512",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Pulau Midai Kab. Natuna",
+    "id_myquran": "0511",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Pulau Serasan Kab. Natuna",
+    "id_myquran": "0510",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Kepulauan Riau",
+    "kabkota": "Pulau Tambelan Kab. Bintan",
+    "id_myquran": "0508",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Lampung Barat",
+    "id_myquran": "1004",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Lampung Selatan",
+    "id_myquran": "1003",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Lampung Tengah",
+    "id_myquran": "1001",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Lampung Timur",
+    "id_myquran": "1005",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Lampung Utara",
+    "id_myquran": "1002",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Mesuji",
+    "id_myquran": "1006",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Pesawaran",
+    "id_myquran": "1007",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Pesisir Barat",
+    "id_myquran": "1008",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Pringsewu",
+    "id_myquran": "1009",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Tanggamus",
+    "id_myquran": "1012",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Tulang Bawang",
+    "id_myquran": "1010",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Tulang Bawang Barat",
+    "id_myquran": "1011",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kab. Way Kanan",
+    "id_myquran": "1013",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kota Bandar Lampung",
+    "id_myquran": "1014",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Lampung",
+    "kabkota": "Kota Metro",
+    "id_myquran": "1015",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kab. Buru",
+    "id_myquran": "3101",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kab. Buru Selatan",
+    "id_myquran": "3102",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kab. Kepulauan Aru",
+    "id_myquran": "3103",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kab. Maluku Barat Daya",
+    "id_myquran": "3104",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kab. Maluku Tengah",
+    "id_myquran": "3105",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kab. Maluku Tenggara",
+    "id_myquran": "3106",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kab. Maluku Tenggara Barat",
+    "id_myquran": "3107",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kab. Seram Bagian Barat",
+    "id_myquran": "3108",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kab. Seram Bagian Timur",
+    "id_myquran": "3109",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kota Ambon",
+    "id_myquran": "3110",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku",
+    "kabkota": "Kota Tual",
+    "id_myquran": "3111",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kab. Halmahera Barat",
+    "id_myquran": "3201",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kab. Halmahera Selatan",
+    "id_myquran": "3204",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kab. Halmahera Tengah",
+    "id_myquran": "3202",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kab. Halmahera Timur",
+    "id_myquran": "3206",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kab. Halmahera Utara",
+    "id_myquran": "3203",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kab. Kepulauan Sula",
+    "id_myquran": "3205",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kab. Pulau Morotai",
+    "id_myquran": "3207",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kab. Pulau Taliabu",
+    "id_myquran": "3208",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kota Sofifi",
+    "id_myquran": "3212",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kota Ternate",
+    "id_myquran": "3209",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Maluku Utara",
+    "kabkota": "Kota Tidore Kepulauan",
+    "id_myquran": "3210",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Nusa Tenggara Barat",
+    "kabkota": "Kab. Bima",
+    "id_myquran": "1801",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Barat",
+    "kabkota": "Kab. Dompu",
+    "id_myquran": "1802",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Barat",
+    "kabkota": "Kab. Lombok Barat",
+    "id_myquran": "1803",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Barat",
+    "kabkota": "Kab. Lombok Tengah",
+    "id_myquran": "1804",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Barat",
+    "kabkota": "Kab. Lombok Timur",
+    "id_myquran": "1805",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Barat",
+    "kabkota": "Kab. Lombok Utara",
+    "id_myquran": "1806",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Barat",
+    "kabkota": "Kab. Sumbawa",
+    "id_myquran": "1807",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Barat",
+    "kabkota": "Kab. Sumbawa Barat",
+    "id_myquran": "1808",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Barat",
+    "kabkota": "Kota Bima",
+    "id_myquran": "1809",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Barat",
+    "kabkota": "Kota Mataram",
+    "id_myquran": "1810",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Alor",
+    "id_myquran": "1901",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Belu",
+    "id_myquran": "1902",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Ende",
+    "id_myquran": "1903",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Flores Timur",
+    "id_myquran": "1904",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Kupang",
+    "id_myquran": "1905",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Lembata",
+    "id_myquran": "1906",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Malaka",
+    "id_myquran": "1907",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Manggarai",
+    "id_myquran": "1908",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Manggarai Barat",
+    "id_myquran": "1909",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Manggarai Timur",
+    "id_myquran": "1910",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Nagekeo",
+    "id_myquran": "1912",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Ngada",
+    "id_myquran": "1911",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Rote Ndao",
+    "id_myquran": "1913",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Sabu Raijua",
+    "id_myquran": "1914",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Sikka",
+    "id_myquran": "1915",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Sumba Barat",
+    "id_myquran": "1916",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Sumba Barat Daya",
+    "id_myquran": "1917",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Sumba Tengah",
+    "id_myquran": "1918",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Sumba Timur",
+    "id_myquran": "1919",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Timor Tengah Selatan",
+    "id_myquran": "1920",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kab. Timor Tengah Utara",
+    "id_myquran": "1921",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Nusa Tenggara Timur",
+    "kabkota": "Kota Kupang",
+    "id_myquran": "1922",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Asmat",
+    "id_myquran": "3301",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Biak Numfor",
+    "id_myquran": "3302",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Boven Digoel",
+    "id_myquran": "3303",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Deiyai",
+    "id_myquran": "3304",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Dogiyai",
+    "id_myquran": "3305",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Intan Jaya",
+    "id_myquran": "3306",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Jayapura",
+    "id_myquran": "3307",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Jayawijaya",
+    "id_myquran": "3308",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Keerom",
+    "id_myquran": "3309",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Kepulauan Yapen",
+    "id_myquran": "3310",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Lanny Jaya",
+    "id_myquran": "3311",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Mamberamo Raya",
+    "id_myquran": "3312",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Mamberamo Tengah",
+    "id_myquran": "3313",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Mappi",
+    "id_myquran": "3314",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Merauke",
+    "id_myquran": "3315",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Mimika",
+    "id_myquran": "3316",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Nabire",
+    "id_myquran": "3317",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Nduga",
+    "id_myquran": "3318",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Paniai",
+    "id_myquran": "3319",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Pegunungan Bintang",
+    "id_myquran": "3320",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Puncak",
+    "id_myquran": "3321",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Puncak Jaya",
+    "id_myquran": "3322",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Sarmi",
+    "id_myquran": "3323",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Supiori",
+    "id_myquran": "3324",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Tolikara",
+    "id_myquran": "3325",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Waropen",
+    "id_myquran": "3326",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Yahukimo",
+    "id_myquran": "3327",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Yalimo",
+    "id_myquran": "3328",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kab. Yapen Waropen",
+    "id_myquran": "3330",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua",
+    "kabkota": "Kota Jayapura",
+    "id_myquran": "3329",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Fakfak",
+    "id_myquran": "3401",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Kaimana",
+    "id_myquran": "3402",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Manokwari",
+    "id_myquran": "3403",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Manokwari Selatan",
+    "id_myquran": "3404",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Maybrat",
+    "id_myquran": "3405",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Pegunungan Arfak",
+    "id_myquran": "3406",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Raja Ampat",
+    "id_myquran": "3407",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Sorong",
+    "id_myquran": "3408",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Sorong Selatan",
+    "id_myquran": "3409",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Tambrauw",
+    "id_myquran": "3410",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Teluk Bintuni",
+    "id_myquran": "3411",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kab. Teluk Wondama",
+    "id_myquran": "3412",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Papua Barat",
+    "kabkota": "Kota Sorong",
+    "id_myquran": "3413",
+    "zona": "WIT",
+    "utc_offset": 9
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kab. Bengkalis",
+    "id_myquran": "0401",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kab. Indragiri Hilir",
+    "id_myquran": "0402",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kab. Indragiri Hulu",
+    "id_myquran": "0403",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kab. Kampar",
+    "id_myquran": "0404",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kab. Kepulauan Meranti",
+    "id_myquran": "0405",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kab. Kuantan Singingi",
+    "id_myquran": "0406",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kab. Pelalawan",
+    "id_myquran": "0407",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kab. Rokan Hilir",
+    "id_myquran": "0408",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kab. Rokan Hulu",
+    "id_myquran": "0409",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kab. Siak",
+    "id_myquran": "0410",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kota Dumai",
+    "id_myquran": "0411",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Riau",
+    "kabkota": "Kota Pekanbaru",
+    "id_myquran": "0412",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sulawesi Barat",
+    "kabkota": "Kab. Majene",
+    "id_myquran": "3001",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Barat",
+    "kabkota": "Kab. Mamasa",
+    "id_myquran": "3002",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Barat",
+    "kabkota": "Kab. Mamuju",
+    "id_myquran": "3003",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Barat",
+    "kabkota": "Kab. Mamuju Tengah",
+    "id_myquran": "3004",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Barat",
+    "kabkota": "Kab. Mamuju Utara",
+    "id_myquran": "3005",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Barat",
+    "kabkota": "Kab. Polewali Mandar",
+    "id_myquran": "3006",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Bantaeng",
+    "id_myquran": "2601",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Barru",
+    "id_myquran": "2602",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Bone",
+    "id_myquran": "2603",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Bulukumba",
+    "id_myquran": "2604",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Enrekang",
+    "id_myquran": "2605",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Gowa",
+    "id_myquran": "2606",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Jeneponto",
+    "id_myquran": "2607",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Kepulauan Selayar",
+    "id_myquran": "2608",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Luwu",
+    "id_myquran": "2609",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Luwu Timur",
+    "id_myquran": "2610",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Luwu Utara",
+    "id_myquran": "2611",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Maros",
+    "id_myquran": "2612",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Pangkajene Dan Kepulauan",
+    "id_myquran": "2613",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Pinrang",
+    "id_myquran": "2614",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Sidenreng Rappang",
+    "id_myquran": "2615",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Sinjai",
+    "id_myquran": "2616",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Soppeng",
+    "id_myquran": "2617",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Takalar",
+    "id_myquran": "2618",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Tana Toraja",
+    "id_myquran": "2619",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Toraja Utara",
+    "id_myquran": "2620",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kab. Wajo",
+    "id_myquran": "2621",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kota Makassar",
+    "id_myquran": "2622",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kota Palopo",
+    "id_myquran": "2623",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Selatan",
+    "kabkota": "Kota Parepare",
+    "id_myquran": "2624",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Banggai",
+    "id_myquran": "2801",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Banggai Kepulauan",
+    "id_myquran": "2802",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Banggai Laut",
+    "id_myquran": "2803",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Buol",
+    "id_myquran": "2804",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Donggala",
+    "id_myquran": "2805",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Morowali",
+    "id_myquran": "2806",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Morowali Utara",
+    "id_myquran": "2807",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Parigi Moutong",
+    "id_myquran": "2808",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Poso",
+    "id_myquran": "2809",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Sigi",
+    "id_myquran": "2810",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Tojo UNA-UNA",
+    "id_myquran": "2811",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kab. Toli-Toli",
+    "id_myquran": "2812",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tengah",
+    "kabkota": "Kota Palu",
+    "id_myquran": "2813",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Bombana",
+    "id_myquran": "2701",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Buton",
+    "id_myquran": "2702",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Buton Selatan",
+    "id_myquran": "2703",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Buton Tengah",
+    "id_myquran": "2704",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Buton Utara",
+    "id_myquran": "2705",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Kolaka",
+    "id_myquran": "2706",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Kolaka Timur",
+    "id_myquran": "2707",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Kolaka Utara",
+    "id_myquran": "2708",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Konawe",
+    "id_myquran": "2709",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Konawe Kepulauan",
+    "id_myquran": "2710",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Konawe Selatan",
+    "id_myquran": "2711",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Konawe Utara",
+    "id_myquran": "2712",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Muna",
+    "id_myquran": "2713",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Muna Barat",
+    "id_myquran": "2714",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kab. Wakatobi",
+    "id_myquran": "2715",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kota Bau-Bau",
+    "id_myquran": "2716",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Tenggara",
+    "kabkota": "Kota Kendari",
+    "id_myquran": "2717",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Bolaang Mongondow",
+    "id_myquran": "2901",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Bolaang Mongondow Selatan",
+    "id_myquran": "2902",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Bolaang Mongondow Timur",
+    "id_myquran": "2903",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Bolaang Mongondow Utara",
+    "id_myquran": "2904",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Kepulauan Sangihe",
+    "id_myquran": "2905",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Kepulauan Siau Tagulandang Biaro",
+    "id_myquran": "2906",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Kepulauan Talaud",
+    "id_myquran": "2907",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Minahasa",
+    "id_myquran": "2908",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Minahasa Selatan",
+    "id_myquran": "2909",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Minahasa Tenggara",
+    "id_myquran": "2910",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kab. Minahasa Utara",
+    "id_myquran": "2911",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kota Bitung",
+    "id_myquran": "2912",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kota Kotamobagu",
+    "id_myquran": "2913",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kota Manado",
+    "id_myquran": "2914",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sulawesi Utara",
+    "kabkota": "Kota Tomohon",
+    "id_myquran": "2915",
+    "zona": "WITA",
+    "utc_offset": 8
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Agam",
+    "id_myquran": "0301",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Dharmasraya",
+    "id_myquran": "0302",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Kepulauan Mentawai",
+    "id_myquran": "0303",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Lima Puluh Kota",
+    "id_myquran": "0304",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Padang Pariaman",
+    "id_myquran": "0305",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Pasaman",
+    "id_myquran": "0306",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Pasaman Barat",
+    "id_myquran": "0307",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Pesisir Selatan",
+    "id_myquran": "0308",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Sijunjung",
+    "id_myquran": "0309",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Solok",
+    "id_myquran": "0310",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Solok Selatan",
+    "id_myquran": "0311",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kab. Tanah Datar",
+    "id_myquran": "0312",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kota Bukittinggi",
+    "id_myquran": "0313",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kota Padang",
+    "id_myquran": "0314",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kota Padangpanjang",
+    "id_myquran": "0315",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kota Pariaman",
+    "id_myquran": "0316",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kota Payakumbuh",
+    "id_myquran": "0317",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kota Sawahlunto",
+    "id_myquran": "0318",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Barat",
+    "kabkota": "Kota Solok",
+    "id_myquran": "0319",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Banyuasin",
+    "id_myquran": "0801",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Empat Lawang",
+    "id_myquran": "0802",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Lahat",
+    "id_myquran": "0803",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Muara Enim",
+    "id_myquran": "0804",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Musi Banyuasin",
+    "id_myquran": "0805",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Musi Rawas",
+    "id_myquran": "0806",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Musi Rawas Utara",
+    "id_myquran": "0807",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Ogan ILIR",
+    "id_myquran": "0808",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Ogan Komering ILIR",
+    "id_myquran": "0809",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Ogan Komering ULU",
+    "id_myquran": "0810",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Ogan Komering ULU Selatan",
+    "id_myquran": "0811",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Ogan Komering ULU Timur",
+    "id_myquran": "0812",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kab. Penukal Abab Lematang ILIR",
+    "id_myquran": "0813",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kota Lubuklinggau",
+    "id_myquran": "0814",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kota Pagar Alam",
+    "id_myquran": "0815",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kota Palembang",
+    "id_myquran": "0816",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Selatan",
+    "kabkota": "Kota Prabumulih",
+    "id_myquran": "0817",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Asahan",
+    "id_myquran": "0201",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Batu Bara",
+    "id_myquran": "",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Dairi",
+    "id_myquran": "0203",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Deli Serdang",
+    "id_myquran": "0204",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Humbang Hasundutan",
+    "id_myquran": "0205",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Karo",
+    "id_myquran": "0206",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Labuhanbatu",
+    "id_myquran": "0207",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Labuhanbatu Selatan",
+    "id_myquran": "0208",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Labuhanbatu Utara",
+    "id_myquran": "0209",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Langkat",
+    "id_myquran": "0210",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Mandailing Natal",
+    "id_myquran": "0211",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Nias",
+    "id_myquran": "0212",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Nias Barat",
+    "id_myquran": "0213",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Nias Selatan",
+    "id_myquran": "0214",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Nias Utara",
+    "id_myquran": "0215",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Padang Lawas",
+    "id_myquran": "0216",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Padang Lawas Utara",
+    "id_myquran": "0217",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Pakpak Bharat",
+    "id_myquran": "0218",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Samosir",
+    "id_myquran": "0219",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Serdang Bedagai",
+    "id_myquran": "0220",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Simalungun",
+    "id_myquran": "0221",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Tapanuli Selatan",
+    "id_myquran": "0222",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Tapanuli Tengah",
+    "id_myquran": "0223",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Tapanuli Utara",
+    "id_myquran": "0224",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kab. Toba Samosir",
+    "id_myquran": "0225",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kota Binjai",
+    "id_myquran": "0226",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kota Gunungsitoli",
+    "id_myquran": "0227",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kota Medan",
+    "id_myquran": "0228",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kota Padangsidempuan",
+    "id_myquran": "0229",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kota Pematangsiantar",
+    "id_myquran": "0230",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kota Sibolga",
+    "id_myquran": "0231",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kota Tanjungbalai",
+    "id_myquran": "0232",
+    "zona": "WIB",
+    "utc_offset": 7
+  },
+  {
+    "provinsi": "Sumatera Utara",
+    "kabkota": "Kota Tebing Tinggi",
+    "id_myquran": "0233",
+    "zona": "WIB",
+    "utc_offset": 7
+  }
+]

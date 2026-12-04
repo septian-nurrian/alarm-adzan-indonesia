@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+data/config.json
+data/cache_jadwal.json
+android_apk/.gradle/
+android_apk/build/
+android_apk/app/build/
+android_apk/app/src/main/assets/web/
+AlarmAdzanIndonesia.apk

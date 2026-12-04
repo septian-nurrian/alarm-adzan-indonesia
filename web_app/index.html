@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1613" />
+  <meta name="description" content="Alarm otomatis Imsak, Tarhim Pra-Adzan, dan Jadwal Sholat Kemenag RI seluruh Indonesia." />
+  <title>Alarm Imsak, Tarhim & Jadwal Adzan Indonesia</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BANNER MODE ANDROID / PWA / UNLOCK AUDIO -->
+    <div id="topBanner" class="top-banner hidden">
+      <span id="topBannerText"></span>
+      <div class="top-banner-actions">
+        <button id="btnUnlockAudio" class="btn btn-gold btn-sm hidden">🔊 Aktifkan Suara Otomatis</button>
+        <button id="btnInstallPwa" class="btn btn-teal btn-sm hidden">📲 Install ke Layar Utama</button>
+        <button id="btnAndroidPerm" class="btn btn-gold btn-sm hidden">⚙️ Izin Alarm Android</button>
+      </div>
+    </div>
+
+    <!-- 1. HEADER + KOTAK 1, 2, 3 -->
+    <header class="card header-card">
+      <div class="header-top-title">🕌 ALARM IMSAK, TARHIM & JADWAL ADZAN INDONESIA</div>
+      <div class="header-grid">
+        <div class="header-info">
+          <div id="cityBanner" class="city-banner">📍 Memuat wilayah...</div>
+          <div id="dateBanner" class="date-banner">Memuat tanggal...</div>
+          <div id="sourceBanner" class="source-banner">Sumber: Kemenag RI</div>
+        </div>
+
+        <!-- KOTAK 1, 2, 3: JADWAL ACARA / MATIKAN ALARM -->
+        <div class="event-trio">
+          <div class="evt-box">
+            <span class="evt-label">1. TANGGAL ACARA</span>
+            <button id="btnEvtDate" class="evt-btn">📅 -- --- ---- ▾</button>
+          </div>
+          <div class="evt-box">
+            <span class="evt-label">2. MATIKAN WAKTU</span>
+            <button id="btnEvtPrayers" class="evt-btn">Semua Aktif ▾</button>
+          </div>
+          <div class="evt-box">
+            <span class="evt-label">3. DAFTAR ACARA</span>
+            <button id="btnEvtList" class="evt-btn">📋 0 Acara</button>
+          </div>
+        </div>
+
+        <!-- COUNTDOWN -->
+        <div class="countdown-box">
+          <div id="nextTitle" class="next-title">WAKTU BERIKUTNYA</div>
+          <div id="nextCountdown" class="next-countdown">--:--:--</div>
+          <div id="terbitDhuha" class="terbit-dhuha">Terbit --:-- • Dhuha --:--</div>
+        </div>
+
+        <!-- JAM DIGITAL -->
+        <div class="clock-box">
+          <div id="liveClock" class="live-clock">00:00:00</div>
+          <div id="liveZone" class="live-zone">Zona WIB (UTC+7)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. LOKASI OTOMATIS & PENCARIAN 517 KOTA -->
+    <section class="card loc-card">
+      <button id="btnAutoLoc" class="btn btn-teal">📍 LOKASI OTOMATIS</button>
+      <div class="loc-field loc-search">
+        <label for="searchCity">🔍 Cari:</label>
+        <input id="searchCity" type="text" list="cityDatalist" placeholder="Ketik kota / kabupaten..." autocomplete="off" />
+        <datalist id="cityDatalist"></datalist>
+      </div>
+      <div class="loc-field">
+        <label for="selectProv">Provinsi:</label>
+        <select id="selectProv"></select>
+      </div>
+      <div class="loc-field">
+        <label for="selectCity">Wilayah:</label>
+        <select id="selectCity"></select>
+      </div>
+      <button id="btnRefresh" class="btn btn-subtle">⟳ Perbarui</button>
+    </section>
+
+    <!-- 3. TABEL JADWAL TERPADU -->
+    <main class="card table-card">
+      <div class="table-head">
+        <span>WAKTU</span>
+        <span class="center">TARHIM MULAI</span>
+        <span class="center">JAM ADZAN</span>
+        <span class="center">ALARM</span>
+        <span>SUARA TARHIM & ADZAN / IMSAK</span>
+        <span class="center">TES</span>
+      </div>
+      <div id="scheduleRows" class="schedule-rows"></div>
+    </main>
+
+    <!-- 4. FOOTER VOLUME & STOP -->
+    <footer class="card footer-card">
+      <div class="volume-wrap">
+        <span class="vol-label">🔊 Volume</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="85" />
+        <span id="volumePct" class="vol-pct">85%</span>
+      </div>
+      <div id="statusBar" class="status-text">
+        Otomatis aktif — Tarhim Subuh -60 mnt (1x), lainnya -30 mnt, sambung Adzan
+      </div>
+      <button id="btnStopAudio" class="btn btn-stop">⏹ Hentikan Suara</button>
+    </footer>
+  </div>
+
+  <!-- Hidden file input untuk upload MP3 sendiri -->
+  <input id="customAudioInput" type="file" accept="audio/*" class="hidden" />
+
+  <!-- MODAL CONTAINER (Kalender / Matikan Waktu / Daftar Acara / Peringatan Adzan) -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div id="modalContent" class="modal-box"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

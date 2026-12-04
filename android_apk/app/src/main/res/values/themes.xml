@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.AlarmAdzan" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">#0B1613</item>
+        <item name="android:statusBarColor">#0B1613</item>
+        <item name="android:navigationBarColor">#0B1613</item>
+    </style>
+</resources>

@@ -1,0 +1,48 @@
+name: Build Android APK (Alarm Adzan Indonesia)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    name: Build AlarmAdzanIndonesia.apk
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Siapkan Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Salin aset web & audio ke dalam proyek Android
+        run: |
+          rm -rf android_apk/app/src/main/assets/web
+          mkdir -p android_apk/app/src/main/assets/web
+          cp -r web_app/* android_apk/app/src/main/assets/web/
+
+      - name: Build APK Release (siap install)
+        working-directory: android_apk
+        run: gradle assembleRelease --no-daemon
+
+      - name: Salin hasil APK dengan nama rapi
+        run: |
+          cp android_apk/app/build/outputs/apk/release/app-release.apk AlarmAdzanIndonesia.apk
+          ls -lh AlarmAdzanIndonesia.apk
+
+      - name: Unggah APK siap unduh (Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlarmAdzanIndonesia-APK
+          path: AlarmAdzanIndonesia.apk
+          retention-days: 90
