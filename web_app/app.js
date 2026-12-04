@@ -788,7 +788,7 @@ function setStatus(text, color = "#94A3B8") {
 function updateHeaderMeta() {
   const c = state.currentCity;
   const autoTag = state.config.autoLocation ? " • Otomatis" : "";
-  $("cityBanner").textContent = `${c.kabkota}, ${c.provinsi} (${c.zona})${autoTag}`;
+  $("cityBanner").textContent = `${c.kabkota}${autoTag}`;
   if (state.loadedDateStr) $("dateBanner").textContent = formatDateIndo(state.loadedDateStr);
   const note = state.locationNote ? ` • ${state.locationNote}` : "";
   $("sourceBanner").textContent = `Sumber: ${state.scheduleSource}${note}`;
@@ -818,18 +818,18 @@ function refreshJumatToolbar() {
   const spec = SOUND_SPEC[j.soundLabel];
   btn.classList.remove("is-silent");
   if (!j.useCustom) {
-    btn.textContent = "🕌 Jumat: Ikut Dzuhur ▾";
+    btn.textContent = "🕌 Atur Jumat ▾";
   } else if (!j.enabled) {
-    btn.textContent = "🔇 Jumat: Senyap (Muadzin) ▾";
+    btn.textContent = "🔇 Jumat Senyap ▾";
     btn.classList.add("is-silent");
   } else if (spec?.tarhim && spec?.adzan) {
     const leadTxt = Number(j.leadMin) === 60 ? "-1j" : `-${j.leadMin}m`;
-    btn.textContent = `🕌 Jumat: Tarhim ${leadTxt} → Adzan ▾`;
+    btn.textContent = `🕌 Jumat ${leadTxt} → Adzan ▾`;
   } else if (spec?.tarhim && !spec?.adzan) {
     const leadTxt = Number(j.leadMin) === 60 ? "-1j" : `-${j.leadMin}m`;
-    btn.textContent = `🕌 Jumat: Tarhim ${leadTxt} saja ▾`;
+    btn.textContent = `🕌 Jumat ${leadTxt} saja ▾`;
   } else {
-    btn.textContent = "🕌 Jumat: Adzan saja ▾";
+    btn.textContent = "🕌 Jumat Adzan saja ▾";
   }
 }
 
@@ -984,7 +984,7 @@ function renderScheduleTable() {
 
     const iconKey = isJumatRow ? "jumat" : p.id;
     const jumatBadge = (isJumatRow && state.config.jumat.useCustom)
-      ? `<span class="jumat-tag">Khusus Jumat</span>`
+      ? `<span class="jumat-tag">Khusus</span>`
       : "";
 
     row.innerHTML = `
@@ -1464,7 +1464,7 @@ function setupTopBanner() {
     };
   } else {
     banner.classList.remove("hidden");
-    txt.textContent = "💡 Mode Web/PWA: klik tombol di samping sekali agar suara alarm otomatis aktif di browser.";
+    txt.textContent = "💡 Klik sekali agar suara alarm otomatis aktif di browser.";
     $("btnUnlockAudio").classList.remove("hidden");
     $("btnUnlockAudio").onclick = async () => {
       try {
@@ -1520,6 +1520,17 @@ async function init() {
   $("btnEvtList").onclick = openEventListModal;
   const btnJumat = $("btnJumatConfig");
   if (btnJumat) btnJumat.onclick = openJumatModal;
+  const toggleLocPanel = (forceOpen = null) => {
+    const panel = $("locPanel");
+    const pill = $("btnLocToggle");
+    if (!panel || !pill) return;
+    const willOpen = forceOpen !== null ? forceOpen : panel.classList.contains("hidden");
+    panel.classList.toggle("hidden", !willOpen);
+    pill.classList.toggle("is-open", willOpen);
+    pill.setAttribute("aria-expanded", String(willOpen));
+  };
+  if ($("btnLocToggle")) $("btnLocToggle").onclick = () => toggleLocPanel();
+  if ($("btnLocClose")) $("btnLocClose").onclick = () => toggleLocPanel(false);
   $("modalBackdrop").onclick = (e) => { if (e.target === $("modalBackdrop")) closeModal(); };
 
   $("btnAutoLoc").onclick = () => {
