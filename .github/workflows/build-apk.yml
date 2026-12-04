@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-android-apk:
     name: Build AlarmAdzanIndonesia.apk
@@ -46,3 +49,14 @@ jobs:
           name: AlarmAdzanIndonesia-APK
           path: AlarmAdzanIndonesia.apk
           retention-days: 90
+
+      - name: Publikasikan APK ke GitHub Release (Link Unduh Langsung)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest AlarmAdzanIndonesia.apk --clobber
+            gh release edit latest --title "Alarm Adzan Indonesia (APK Terbaru)" --notes "Update otomatis commit ${{ github.sha }} — unduh dan install langsung AlarmAdzanIndonesia.apk di HP Android."
+          else
+            gh release create latest AlarmAdzanIndonesia.apk --title "Alarm Adzan Indonesia (APK Terbaru)" --notes "APK Android resmi Alarm Imsak, Tarhim & Jadwal Adzan Indonesia — unduh dan install langsung di HP Android."
+          fi

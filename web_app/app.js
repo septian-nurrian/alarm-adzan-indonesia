@@ -1456,8 +1456,15 @@ function tick() {
 }
 
 function hideAudioUnlockIfReady() {
-  if (state.audioUnlocked) $("btnUnlockAudio").classList.add("hidden");
+  if (state.audioUnlocked) {
+    $("btnUnlockAudio").classList.add("hidden");
+    if (!isAndroidApp()) {
+      $("topBannerText").textContent = "✅ Suara otomatis aktif — ingin pasang versi aplikasi Android?";
+    }
+  }
+  const btnApk = $("btnDownloadApk");
   const anyVisible = !$("btnUnlockAudio").classList.contains("hidden")
+    || (btnApk && !btnApk.classList.contains("hidden"))
     || !$("btnInstallPwa").classList.contains("hidden")
     || !$("btnAndroidPerm").classList.contains("hidden");
   if (!anyVisible && !isAndroidApp()) $("topBanner").classList.add("hidden");
@@ -1466,9 +1473,11 @@ function hideAudioUnlockIfReady() {
 function setupTopBanner() {
   const banner = $("topBanner");
   const txt = $("topBannerText");
+  const btnApk = $("btnDownloadApk");
   if (isAndroidApp()) {
     banner.classList.remove("hidden");
     txt.textContent = "✅ Mode APK aktif — alarm tetap berjalan walau HP terkunci.";
+    if (btnApk) btnApk.classList.add("hidden");
     $("btnAndroidPerm").classList.remove("hidden");
     $("btnAndroidPerm").onclick = () => {
       try { window.AndroidAlarmBridge.openAlarmPermissions(); } catch (_) {}
@@ -1477,6 +1486,12 @@ function setupTopBanner() {
     banner.classList.remove("hidden");
     txt.textContent = "🔔 Aktifkan izin suara agar alarm otomatis berbunyi.";
     $("btnUnlockAudio").classList.remove("hidden");
+    if (btnApk) {
+      btnApk.classList.remove("hidden");
+      btnApk.onclick = () => {
+        setStatus("📥 Mengunduh AlarmAdzanIndonesia.apk... Setelah selesai, ketuk file untuk Install di HP Android.", "#34D399");
+      };
+    }
     $("btnUnlockAudio").onclick = async () => {
       try {
         state.audioEl.src = "./sounds/imsak_nada_lembut.mp3";

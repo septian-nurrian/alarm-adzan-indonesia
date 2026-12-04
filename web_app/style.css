@@ -508,6 +508,10 @@ select option {
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 11px;
   padding: 8px 14px;
@@ -1232,7 +1236,14 @@ select option {
     padding: 7px 10px;
     font-size: 0.72rem;
     border-radius: 13px;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .top-banner-text {
+    flex: 1 1 150px;
+  }
+  .top-banner-actions {
+    flex-wrap: wrap;
   }
   .top-banner-actions .btn-xs {
     padding: 5px 9px;
