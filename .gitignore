@@ -11,4 +11,6 @@ android_apk/app/build/
 android_apk/app/src/main/assets/web/
 AlarmAdzanIndonesia.apk
 Upload_Ke_GitHub.bat
+Deploy_Ke_Cloudflare.bat
+.cloudflare/
 .idea/
