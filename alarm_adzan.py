@@ -1806,11 +1806,10 @@ def main() -> None:
         guard.release()
         return
 
-    root = tk.Tk()
-    start_hidden = "--tray" in sys.argv or "--minimized" in sys.argv
-    app = AlarmAdzanApp(root, start_hidden=start_hidden, enable_tray=True, sync_startup_registry=True)
-    guard.start_listener(lambda: app._cmd_queue.put("show"))
+    start_hidden = "--background" in sys.argv or "--tray" in sys.argv or "--minimized" in sys.argv
     try:
+        root = tk.Tk()
+        AlarmAdzanApp(root, start_hidden=start_hidden, enable_tray=True, sync_startup_registry=True)
         root.mainloop()
     finally:
         guard.release()
