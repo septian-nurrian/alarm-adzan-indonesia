@@ -15,113 +15,116 @@
   <div class="ambient-bg" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- BANNER RINGKAS MODE ANDROID / PWA / UNLOCK AUDIO -->
+    <!-- BANNER RINGKAS 1 BARIS (PWA / UNLOCK AUDIO / IZIN ANDROID) -->
     <div id="topBanner" class="top-banner hidden">
       <span id="topBannerText" class="top-banner-text"></span>
       <div class="top-banner-actions">
-        <button id="btnUnlockAudio" class="btn btn-gold btn-sm hidden">🔊 Aktifkan Suara</button>
-        <button id="btnInstallPwa" class="btn btn-teal btn-sm hidden">📲 Install App</button>
-        <button id="btnAndroidPerm" class="btn btn-gold btn-sm hidden">⚙️ Izin Alarm</button>
+        <button id="btnUnlockAudio" class="btn btn-gold btn-xs hidden">🔊 Aktifkan Suara</button>
+        <button id="btnInstallPwa" class="btn btn-teal btn-xs hidden">📲 Install</button>
+        <button id="btnAndroidPerm" class="btn btn-gold btn-xs hidden">⚙️ Izin Alarm</button>
       </div>
     </div>
 
-    <!-- 1. LIQUID GLASS HERO + LIVE AUDIO VISUALIZER + KOTAK 1, 2, 3 -->
+    <!-- 1. HERO LIQUID GLASS + LIVE AUDIO VISUALIZER + SEGMENTED ACARA (1-2-3) -->
     <header class="card header-card">
       <div class="hero-top-row">
-        <button id="btnLocToggle" type="button" class="loc-pill" aria-expanded="false" aria-controls="locPanel" title="Klik untuk ganti kota atau atur lokasi otomatis">
+        <button id="btnToggleLoc" type="button" class="loc-pill" aria-expanded="false" aria-controls="locDrawer" title="Klik untuk cari atau ganti kota/kabupaten">
           <span class="live-dot" aria-hidden="true"></span>
           <span id="cityBanner" class="city-banner">Memuat wilayah...</span>
-          <span class="loc-caret" aria-hidden="true">▾</span>
+          <span class="loc-chevron" aria-hidden="true">▾</span>
         </button>
 
-        <div class="hero-top-right">
-          <button id="btnRefresh" type="button" class="icon-pill-btn" title="Perbarui jadwal Kemenag & lokasi" aria-label="Perbarui jadwal">⟳</button>
-          <button id="audioVizPill" type="button" class="audio-viz-pill" title="Status audio alarm (klik untuk hentikan saat aktif)">
-            <span class="eq-bars" aria-hidden="true">
-              <i style="--h:8px;--d:0.00s"></i>
-              <i style="--h:16px;--d:0.10s"></i>
-              <i style="--h:11px;--d:0.20s"></i>
-              <i style="--h:18px;--d:0.30s"></i>
-              <i style="--h:13px;--d:0.15s"></i>
-              <i style="--h:16px;--d:0.25s"></i>
-              <i style="--h:9px;--d:0.05s"></i>
-            </span>
-            <span id="audioVizLabel" class="audio-viz-label">SIAGA</span>
-          </button>
+        <button id="audioVizPill" type="button" class="audio-viz-pill" title="Status audio alarm (klik untuk hentikan saat aktif)">
+          <span class="eq-bars" aria-hidden="true">
+            <i style="--h:8px;--d:0.00s"></i>
+            <i style="--h:17px;--d:0.10s"></i>
+            <i style="--h:12px;--d:0.20s"></i>
+            <i style="--h:20px;--d:0.30s"></i>
+            <i style="--h:14px;--d:0.15s"></i>
+            <i style="--h:18px;--d:0.25s"></i>
+            <i style="--h:10px;--d:0.05s"></i>
+          </span>
+          <span id="audioVizLabel" class="audio-viz-label">SIAGA</span>
+        </button>
+      </div>
+
+      <!-- PANEL LOKASI BUKA-TUTUP (Rapi: muncul hanya saat tombol kota diklik) -->
+      <section id="locDrawer" class="loc-drawer hidden" aria-label="Pengaturan Lokasi">
+        <div class="loc-drawer-head">
+          <span class="loc-drawer-title">📍 Pilih Wilayah Indonesia (517 Kota/Kab.)</span>
+          <div class="loc-drawer-quick">
+            <button id="btnAutoLoc" type="button" class="btn btn-teal btn-xs">📍 Otomatis</button>
+            <button id="btnRefresh" type="button" class="btn btn-subtle btn-xs">⟳ Sync</button>
+            <button id="btnCloseLoc" type="button" class="btn btn-ghost btn-xs" aria-label="Tutup panel lokasi">✕</button>
+          </div>
+        </div>
+        <div class="loc-drawer-grid">
+          <div class="loc-field loc-search">
+            <label for="searchCity">🔍 Cari Kota / Kabupaten</label>
+            <input id="searchCity" type="text" list="cityDatalist" placeholder="Ketik nama kota atau kabupaten..." autocomplete="off" />
+            <datalist id="cityDatalist"></datalist>
+          </div>
+          <div class="loc-field">
+            <label for="selectProv">Provinsi</label>
+            <select id="selectProv"></select>
+          </div>
+          <div class="loc-field">
+            <label for="selectCity">Wilayah</label>
+            <select id="selectCity"></select>
+          </div>
+        </div>
+      </section>
+
+      <div class="hero-main">
+        <div class="hero-clock-col">
+          <div id="dateBanner" class="date-banner">Memuat tanggal...</div>
+          <div id="liveClock" class="live-clock">00:00:00</div>
+        </div>
+
+        <div class="hero-status-col">
+          <div class="countdown-box">
+            <span id="nextTitle" class="next-title">WAKTU BERIKUTNYA</span>
+            <span id="nextCountdown" class="next-countdown">--:--:--</span>
+          </div>
+          <div class="hero-meta-row">
+            <span id="terbitDhuha" class="terbit-dhuha">Terbit --:-- • Dhuha --:--</span>
+            <span class="meta-dot">•</span>
+            <span id="liveZone" class="live-zone">WIB (UTC+7)</span>
+          </div>
+          <div id="sourceBanner" class="source-banner">Sumber: Kemenag RI</div>
         </div>
       </div>
 
-      <div class="hero-center">
-        <div id="dateBanner" class="date-banner">Memuat tanggal...</div>
-        <div id="liveClock" class="live-clock">00:00:00</div>
-
-        <div class="countdown-box">
-          <span id="nextTitle" class="next-title">WAKTU BERIKUTNYA</span>
-          <span id="nextCountdown" class="next-countdown">--:--:--</span>
-        </div>
-
-        <div class="hero-meta-row">
-          <span id="terbitDhuha" class="terbit-dhuha">Terbit --:-- • Dhuha --:--</span>
-          <span class="meta-dot">•</span>
-          <span id="liveZone" class="live-zone">Zona WIB (UTC+7)</span>
-        </div>
-        <div id="sourceBanner" class="source-banner">Sumber: Kemenag RI</div>
-      </div>
-
-      <!-- KOTAK 1, 2, 3: JADWAL ACARA / MATIKAN ALARM (iOS Segmented Glass) -->
-      <div class="event-trio">
-        <div class="evt-box">
+      <!-- KOTAK 1, 2, 3: JADWAL ACARA (1 Lapis iOS Segmented Tray, Tanpa Kotak Bertumpuk) -->
+      <div class="event-trio" role="group" aria-label="Jadwal Acara dan Senyap Alarm">
+        <div class="evt-box" data-trigger="btnEvtDate">
           <span class="evt-label">1. TANGGAL ACARA</span>
-          <button id="btnEvtDate" class="evt-btn">📅 -- --- ---- ▾</button>
+          <button id="btnEvtDate" type="button" class="evt-btn">📅 -- --- ---- ▾</button>
         </div>
-        <div class="evt-box">
+        <div class="evt-box" data-trigger="btnEvtPrayers">
           <span class="evt-label">2. MATIKAN WAKTU</span>
-          <button id="btnEvtPrayers" class="evt-btn">Semua Aktif ▾</button>
+          <button id="btnEvtPrayers" type="button" class="evt-btn">Semua Aktif ▾</button>
         </div>
-        <div class="evt-box">
+        <div class="evt-box" data-trigger="btnEvtList">
           <span class="evt-label">3. DAFTAR ACARA</span>
-          <button id="btnEvtList" class="evt-btn">📋 0 Acara</button>
+          <button id="btnEvtList" type="button" class="evt-btn">📋 0 Acara</button>
         </div>
       </div>
     </header>
 
-    <!-- 2. PANEL PILIH LOKASI 517 KOTA (Buka/Tutup Rapi lewat Pil Lokasi di Atas) -->
-    <section id="locPanel" class="card loc-card hidden">
-      <div class="loc-panel-head">
-        <span class="loc-panel-title">PILIH WILAYAH INDONESIA (517 KOTA/KABUPATEN)</span>
-        <button id="btnLocClose" type="button" class="btn-close-mini">✕ Tutup</button>
-      </div>
-      <div class="loc-controls">
-        <button id="btnAutoLoc" class="btn btn-teal">📍 LOKASI OTOMATIS</button>
-        <div class="loc-field loc-search">
-          <label for="searchCity">🔍 Cari</label>
-          <input id="searchCity" type="text" list="cityDatalist" placeholder="Ketik kota / kabupaten..." autocomplete="off" />
-          <datalist id="cityDatalist"></datalist>
-        </div>
-        <div class="loc-field">
-          <label for="selectProv">Provinsi</label>
-          <select id="selectProv"></select>
-        </div>
-        <div class="loc-field">
-          <label for="selectCity">Wilayah</label>
-          <select id="selectCity"></select>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. TABEL JADWAL TERPADU (iOS Inset Grouped Glass List) -->
+    <!-- 2. DAFTAR JADWAL SHOLAT (Langsung Terlihat Tanpa Scroll Jauh!) -->
     <main class="card table-card">
       <div class="table-toolbar">
         <div class="table-toolbar-left">
-          <span class="table-toolbar-title">JADWAL SHOLAT</span>
-          <span id="fridayDayBadge" class="friday-day-badge hidden">JUMAT</span>
+          <span class="table-toolbar-title">JADWAL HARI INI</span>
+          <span id="fridayDayBadge" class="friday-day-badge hidden">🕌 JUMAT</span>
         </div>
         <button id="btnJumatConfig" type="button" class="btn-jumat-pill" title="Atur suara, durasi Tarhim, atau senyap khusus setiap hari Jumat">
           🕌 Atur Jumat ▾
         </button>
       </div>
       <div class="table-head">
-        <span>WAKTU</span>
+        <span>WAKTU SHOLAT</span>
         <span class="center">TARHIM MULAI</span>
         <span class="center">JAM</span>
         <span class="center">ALARM</span>
@@ -131,18 +134,18 @@
       <div id="scheduleRows" class="schedule-rows"></div>
     </main>
 
-    <!-- 4. FOOTER VOLUME & STOP (Compact Liquid Glass Audio Bar) -->
+    <!-- 3. FOOTER AUDIO RINGKAS (Volume + Stop dalam 1 Baris Rapi) -->
     <footer class="card footer-card">
-      <div class="footer-main-row">
+      <div class="footer-controls">
         <div class="volume-wrap">
-          <span class="vol-label" aria-label="Volume">🔊</span>
-          <input id="volumeSlider" type="range" min="0" max="100" value="85" />
+          <span class="vol-label" aria-hidden="true">🔊</span>
+          <input id="volumeSlider" type="range" min="0" max="100" value="85" aria-label="Volume alarm" />
           <span id="volumePct" class="vol-pct">85%</span>
         </div>
-        <div id="statusBar" class="status-text">
-          Otomatis aktif — Tarhim Subuh -60 mnt (1x), lainnya -30 mnt, sambung Adzan
-        </div>
-        <button id="btnStopAudio" class="btn btn-stop">⏹ Stop</button>
+        <button id="btnStopAudio" type="button" class="btn btn-stop">⏹ Hentikan</button>
+      </div>
+      <div id="statusBar" class="status-text">
+        Otomatis aktif — Tarhim Subuh -60 mnt (1x), lainnya -30 mnt, sambung Adzan
       </div>
     </footer>
   </div>
@@ -150,7 +153,7 @@
   <!-- Hidden file input untuk upload MP3 sendiri -->
   <input id="customAudioInput" type="file" accept="audio/*" class="hidden" />
 
-  <!-- MODAL CONTAINER (Kalender / Matikan Waktu / Daftar Acara / Pengaturan Jumat / Peringatan Adzan) -->
+  <!-- MODAL CONTAINER (Kalender / Matikan Waktu / Daftar Acara / Pengaturan Jumat / Popup Adzan) -->
   <div id="modalBackdrop" class="modal-backdrop hidden">
     <div id="modalContent" class="modal-box"></div>
   </div>

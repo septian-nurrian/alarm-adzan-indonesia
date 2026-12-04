@@ -2,19 +2,19 @@
   --bg-deep: #090C10;
   --glass-bg: rgba(255, 255, 255, 0.055);
   --glass-bg-strong: rgba(255, 255, 255, 0.09);
-  --glass-inset: rgba(9, 13, 22, 0.58);
+  --glass-inset: rgba(9, 13, 22, 0.56);
   --glass-border: rgba(255, 255, 255, 0.11);
-  --glass-border-hi: rgba(255, 255, 255, 0.18);
+  --glass-border-hi: rgba(255, 255, 255, 0.17);
   --blue: #3B82F6;
   --blue-soft: #60A5FA;
-  --blue-tint: rgba(59, 130, 246, 0.17);
+  --blue-tint: rgba(59, 130, 246, 0.16);
   --ios-green: #30D158;
   --emerald: #34D399;
   --cyan: #38BDF8;
   --violet: #A855F7;
   --gold: #FBBF24;
-  --amber-bg: rgba(245, 158, 11, 0.2);
-  --amber-border: rgba(251, 191, 36, 0.45);
+  --amber-bg: rgba(245, 158, 11, 0.18);
+  --amber-border: rgba(251, 191, 36, 0.44);
   --amber-fg: #FDE68A;
   --red: #FF453A;
   --red-tint: rgba(255, 69, 58, 0.2);
@@ -35,22 +35,23 @@ body {
   background: var(--bg-deep);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, Roboto, sans-serif;
-  line-height: 1.4;
+  line-height: 1.38;
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Latar ambient kaca cair halus (Liquid Glass depth) */
 .ambient-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 14% 8%, rgba(30, 64, 115, 0.62) 0%, transparent 46%),
-    radial-gradient(circle at 86% 12%, rgba(16, 125, 115, 0.28) 0%, transparent 42%),
-    radial-gradient(circle at 52% 96%, rgba(88, 28, 135, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 12% 6%, rgba(30, 64, 115, 0.62) 0%, transparent 45%),
+    radial-gradient(circle at 88% 10%, rgba(16, 125, 115, 0.26) 0%, transparent 42%),
+    radial-gradient(circle at 50% 98%, rgba(88, 28, 135, 0.2) 0%, transparent 48%),
     linear-gradient(180deg, #0D131D 0%, #090C10 58%, #070A0E 100%);
 }
 
@@ -62,9 +63,9 @@ body {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1020px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+  padding: calc(10px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -79,29 +80,29 @@ body {
   padding: 14px 18px;
   min-width: 0;
   box-shadow:
-    0 12px 34px rgba(0, 0, 0, 0.28),
+    0 12px 32px rgba(0, 0, 0, 0.26),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* ==================== TOP BANNER ==================== */
+/* ==================== TOP BANNER (1 BARIS RINGKAS) ==================== */
 .top-banner {
   background: rgba(59, 130, 246, 0.13);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(96, 165, 250, 0.32);
-  border-radius: 15px;
-  padding: 8px 14px;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 14px;
+  padding: 7px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: #DBEAFE;
 }
 
 .top-banner-text {
   min-width: 0;
-  flex: 1 1 auto;
+  line-height: 1.3;
 }
 
 .top-banner-actions {
@@ -114,25 +115,21 @@ body {
 /* ==================== HERO LIQUID GLASS + AUDIO VISUALIZER ==================== */
 .header-card {
   padding: 14px 18px 14px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.035) 100%);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.03) 100%);
   border-color: var(--glass-border-hi);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .hero-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  flex-wrap: nowrap;
+  gap: 10px;
 }
 
-.hero-top-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
+/* Pil Lokasi Interaktif (klik untuk buka/tutup pencarian 517 kota) */
 .loc-pill {
   display: inline-flex;
   align-items: center;
@@ -145,26 +142,27 @@ body {
   cursor: pointer;
   max-width: 100%;
   min-width: 0;
-  transition: background 0.18s ease, border-color 0.18s ease;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.08s ease;
 }
 
 .loc-pill:hover {
   background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
-.loc-pill.is-open {
+.loc-pill[aria-expanded="true"] {
   background: rgba(59, 130, 246, 0.2);
-  border-color: rgba(96, 165, 250, 0.48);
+  border-color: rgba(96, 165, 250, 0.45);
 }
 
-.loc-caret {
+.loc-chevron {
   font-size: 0.72rem;
   color: var(--text-2);
-  flex-shrink: 0;
   transition: transform 0.2s ease;
+  flex-shrink: 0;
 }
 
-.loc-pill.is-open .loc-caret {
+.loc-pill[aria-expanded="true"] .loc-chevron {
   transform: rotate(180deg);
   color: #93C5FD;
 }
@@ -174,7 +172,7 @@ body {
   height: 8px;
   border-radius: 50%;
   background: var(--ios-green);
-  box-shadow: 0 0 10px rgba(48, 209, 88, 0.85);
+  box-shadow: 0 0 9px rgba(48, 209, 88, 0.85);
   flex-shrink: 0;
 }
 
@@ -187,38 +185,12 @@ body {
   text-overflow: ellipsis;
 }
 
-.icon-pill-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  color: #CBD5E1;
-  font-size: 0.95rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.15s ease, transform 0.15s ease;
-}
-
-.icon-pill-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
-}
-
-.icon-pill-btn:active {
-  transform: rotate(90deg) scale(0.95);
-}
-
 /* Live Audio Visualizer Pill */
 .audio-viz-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 32px;
-  padding: 0 12px;
+  gap: 8px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.13);
@@ -247,12 +219,12 @@ body {
   display: inline-flex;
   align-items: flex-end;
   gap: 2.5px;
-  height: 16px;
+  height: 17px;
 }
 
 .eq-bars i {
   display: block;
-  width: 2.8px;
+  width: 3px;
   height: var(--h, 14px);
   border-radius: 999px;
   background: linear-gradient(180deg, var(--emerald) 0%, var(--cyan) 55%, var(--violet) 100%);
@@ -265,7 +237,7 @@ body {
 @keyframes eqPulse {
   0%, 100% { transform: scaleY(0.28); }
   45% { transform: scaleY(1); }
-  75% { transform: scaleY(0.54); }
+  75% { transform: scaleY(0.55); }
 }
 
 .audio-viz-pill.is-playing .eq-bars i {
@@ -277,18 +249,81 @@ body {
 .audio-viz-label {
   font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.65px;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-/* Center Lock Screen Clock & Countdown */
-.hero-center {
-  text-align: center;
-  padding: 8px 0 11px;
+/* ==================== PANEL LOKASI BUKA-TUTUP (DRAWER) ==================== */
+@keyframes drawerIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loc-drawer {
+  background: rgba(8, 12, 20, 0.56);
+  border: 1px solid rgba(96, 165, 250, 0.26);
+  border-radius: 16px;
+  padding: 12px 13px;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  animation: drawerIn 0.18s ease-out;
+}
+
+.loc-drawer-head {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.loc-drawer-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #CBD5E1;
+}
+
+.loc-drawer-quick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.loc-drawer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 8px;
+}
+
+.loc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.loc-field label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* ==================== HERO MAIN (SEIMBANG DESKTOP & HP) ==================== */
+.hero-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 4px;
+}
+
+.hero-clock-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
 }
 
 .date-banner {
@@ -298,22 +333,29 @@ body {
 }
 
 .live-clock {
-  font-size: 3.1rem;
+  font-size: 3.15rem;
   font-weight: 300;
-  letter-spacing: -1.5px;
-  line-height: 1.06;
+  letter-spacing: -1.4px;
+  line-height: 1.05;
   color: #FFFFFF;
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 4px 24px rgba(59, 130, 246, 0.22);
+  text-shadow: 0 4px 22px rgba(59, 130, 246, 0.22);
+}
+
+.hero-status-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 0;
 }
 
 .countdown-box {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 8px;
-  padding: 6px 16px;
+  padding: 7px 16px;
   border-radius: 999px;
   background: rgba(59, 130, 246, 0.2);
   border: 1px solid rgba(96, 165, 250, 0.42);
@@ -330,7 +372,7 @@ body {
 
 .next-countdown {
   font-family: ui-monospace, "SF Mono", Consolas, monospace;
-  font-size: 1rem;
+  font-size: 1.04rem;
   font-weight: 700;
   color: #FFFFFF;
   font-variant-numeric: tabular-nums;
@@ -339,11 +381,10 @@ body {
 .hero-meta-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   gap: 6px;
-  margin-top: 7px;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   color: var(--text-2);
 }
 
@@ -354,137 +395,88 @@ body {
 .source-banner {
   font-size: 0.7rem;
   color: var(--text-3);
-  margin-top: 2px;
+  text-align: right;
 }
 
-/* KOTAK 1, 2, 3 — iOS Segmented Control Tray */
+/* ==================== KOTAK 1, 2, 3 — 1 LAPIS iOS SEGMENTED TRAY ==================== */
 .event-trio {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
+  gap: 4px;
   padding: 4px;
-  border-radius: 15px;
+  border-radius: 14px;
   background: rgba(0, 0, 0, 0.26);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  max-width: 660px;
-  width: 100%;
-  margin: 0 auto;
 }
 
 .evt-box {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 4px 5px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.035);
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid transparent;
+  cursor: pointer;
   min-width: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.evt-box:hover {
+  background: rgba(255, 255, 255, 0.095);
+}
+
+.evt-box:has(.evt-btn.is-muted) {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+}
+
+.evt-box:has(.evt-btn.has-events) {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(96, 165, 250, 0.38);
 }
 
 .evt-label {
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.45px;
   color: var(--text-2);
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 100%;
+  pointer-events: none;
 }
 
 .evt-btn {
-  background: rgba(255, 255, 255, 0.08);
+  background: transparent;
   color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 9px;
-  padding: 5px 8px;
-  font-size: 0.78rem;
+  border: none;
+  padding: 1px 2px;
+  font-size: 0.8rem;
   font-weight: 600;
   text-align: center;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  min-height: 32px;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.evt-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+  max-width: 100%;
+  width: 100%;
+  min-height: 22px;
 }
 
 .evt-btn.is-muted {
-  background: var(--amber-bg);
-  border-color: var(--amber-border);
   color: var(--amber-fg);
 }
 
 .evt-btn.has-events {
-  background: rgba(59, 130, 246, 0.22);
-  border-color: rgba(96, 165, 250, 0.42);
   color: #DBEAFE;
 }
 
-/* ==================== PANEL LOKASI COLLAPSIBLE ==================== */
-.loc-card {
-  padding: 12px 16px;
-  border-color: rgba(96, 165, 250, 0.34);
-  background: rgba(15, 23, 38, 0.72);
-}
-
-.loc-panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.loc-panel-title {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #93C5FD;
-}
-
-.btn-close-mini {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #CBD5E1;
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-close-mini:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #FFFFFF;
-}
-
-.loc-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.loc-field {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex: 1 1 165px;
-  min-width: 0;
-}
-
-.loc-field label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-2);
-  white-space: nowrap;
-}
-
+/* ==================== INPUT & TOMBOL ==================== */
 input[type="text"],
 select {
   width: 100%;
@@ -492,9 +484,9 @@ select {
   background: var(--glass-inset);
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, 0.11);
-  border-radius: 11px;
-  padding: 7px 11px;
-  font-size: 0.85rem;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.84rem;
   outline: none;
   min-height: 36px;
   transition: border-color 0.18s ease, background 0.18s ease;
@@ -515,12 +507,11 @@ select option {
   color: #F8FAFC;
 }
 
-/* ==================== TOMBOL ==================== */
 .btn {
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 7px 14px;
-  font-size: 0.8rem;
+  border-radius: 11px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -537,10 +528,23 @@ select option {
 }
 
 .btn-sm {
-  padding: 5px 11px;
-  font-size: 0.76rem;
-  min-height: 31px;
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  min-height: 32px;
+  border-radius: 10px;
+}
+
+.btn-xs {
+  padding: 5px 10px;
+  font-size: 0.73rem;
+  min-height: 29px;
   border-radius: 999px;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-2);
 }
 
 .btn-teal {
@@ -572,7 +576,7 @@ select option {
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #F8FAFC;
   border-radius: 999px;
-  padding: 5px 13px;
+  padding: 5px 12px;
   min-height: 32px;
   font-size: 0.76rem;
   display: inline-flex;
@@ -593,15 +597,16 @@ select option {
   border-color: rgba(255, 69, 58, 0.38);
   color: #FCA5A5;
   border-radius: 999px;
-  padding: 7px 16px;
+  padding: 7px 15px;
   min-height: 34px;
+  font-size: 0.78rem;
 }
 
 .btn-stop.playing {
   background: var(--red);
   border-color: #FF8780;
   color: #FFFFFF;
-  box-shadow: 0 0 20px rgba(255, 69, 58, 0.45);
+  box-shadow: 0 0 18px rgba(255, 69, 58, 0.45);
 }
 
 /* ==================== TABEL JADWAL — iOS INSET GROUPED GLASS ==================== */
@@ -615,10 +620,9 @@ select option {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.045);
+  padding: 9px 18px;
+  background: rgba(255, 255, 255, 0.04);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  flex-wrap: nowrap;
 }
 
 .table-toolbar-left {
@@ -626,10 +630,11 @@ select option {
   align-items: center;
   gap: 7px;
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .table-toolbar-title {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.6px;
   color: var(--text-2);
@@ -639,11 +644,11 @@ select option {
 .friday-day-badge {
   font-size: 0.62rem;
   font-weight: 800;
-  letter-spacing: 0.4px;
-  padding: 2.5px 8px;
+  letter-spacing: 0.3px;
+  padding: 2px 7px;
   border-radius: 999px;
   background: rgba(48, 209, 88, 0.2);
-  border: 1px solid rgba(48, 209, 88, 0.45);
+  border: 1px solid rgba(48, 209, 88, 0.42);
   color: #86EFAC;
   white-space: nowrap;
 }
@@ -651,20 +656,20 @@ select option {
 .btn-jumat-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   padding: 5px 11px;
   border-radius: 999px;
   background: rgba(59, 130, 246, 0.16);
-  border: 1px solid rgba(96, 165, 250, 0.38);
+  border: 1px solid rgba(96, 165, 250, 0.36);
   color: #DBEAFE;
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  flex-shrink: 1;
-  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
   transition: background 0.15s ease, transform 0.08s ease;
 }
 
@@ -691,7 +696,7 @@ select option {
   border: 1px solid rgba(48, 209, 88, 0.38);
   color: #86EFAC;
   letter-spacing: 0.2px;
-  white-space: nowrap;
+  cursor: pointer;
 }
 
 .jumat-field {
@@ -719,12 +724,12 @@ select option {
 
 .table-head {
   display: grid;
-  grid-template-columns: 185px 136px 80px 72px 1fr 82px;
+  grid-template-columns: 168px 136px 82px 72px 1fr 82px;
   gap: 10px;
-  padding: 9px 16px;
-  background: rgba(255, 255, 255, 0.025);
+  padding: 9px 18px;
+  background: rgba(255, 255, 255, 0.02);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   color: var(--text-3);
@@ -742,10 +747,10 @@ select option {
 .prayer-row {
   position: relative;
   display: grid;
-  grid-template-columns: 185px 136px 80px 72px 1fr 82px;
+  grid-template-columns: 168px 136px 82px 72px 1fr 82px;
   align-items: center;
   gap: 10px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   min-width: 0;
   transition: background 0.18s ease;
@@ -760,7 +765,7 @@ select option {
 }
 
 .prayer-row.is-next {
-  background: linear-gradient(90deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.08) 100%);
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.19) 0%, rgba(59, 130, 246, 0.07) 100%);
 }
 
 .prayer-row.is-next::before {
@@ -777,7 +782,7 @@ select option {
 .p-name {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   font-size: 0.94rem;
   font-weight: 600;
   color: var(--text);
@@ -785,8 +790,8 @@ select option {
 }
 
 .p-icon-wrap {
-  width: 28px;
-  height: 28px;
+  width: 29px;
+  height: 29px;
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -808,20 +813,18 @@ select option {
   align-items: center;
   gap: 6px;
   min-width: 0;
-  flex-wrap: nowrap;
-  white-space: nowrap;
+  flex-wrap: wrap;
 }
 
 .next-pill {
   display: none;
   font-size: 0.6rem;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 999px;
   background: var(--blue);
   color: #FFFFFF;
   letter-spacing: 0.2px;
-  white-space: nowrap;
 }
 
 .prayer-row.is-next .next-pill {
@@ -850,7 +853,7 @@ select option {
 }
 
 .p-time {
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 600;
   text-align: center;
   color: #FFFFFF;
@@ -866,24 +869,19 @@ select option {
 }
 
 .p-sound-cell select {
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   padding: 6px 10px;
   min-height: 34px;
 }
 
-.p-alarm-cell {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
+.p-alarm-cell,
 .p-test-cell {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-/* iOS Toggle Switch ON/OFF + Amber Pill ACARA */
+/* iOS Toggle Switch untuk ON/OFF + Amber Pill untuk ACARA */
 .btn-alarm {
   border: none;
   cursor: pointer;
@@ -892,14 +890,14 @@ select option {
 
 .btn-alarm.on,
 .btn-alarm.off {
-  width: 46px;
-  height: 26px;
+  width: 44px;
+  height: 25px;
   border-radius: 999px;
   position: relative;
   font-size: 0;
   color: transparent;
   padding: 0;
-  min-height: 26px;
+  min-height: 25px;
   flex-shrink: 0;
 }
 
@@ -917,7 +915,7 @@ select option {
 .btn-alarm.off::after {
   content: "";
   position: absolute;
-  top: 3px;
+  top: 2.5px;
   left: 3px;
   width: 20px;
   height: 20px;
@@ -928,7 +926,7 @@ select option {
 }
 
 .btn-alarm.on::after {
-  transform: translateX(20px);
+  transform: translateX(18px);
 }
 
 .btn-alarm.acara {
@@ -943,34 +941,40 @@ select option {
   min-height: 26px;
 }
 
-/* ==================== COMPACT LIQUID GLASS FOOTER ==================== */
+/* ==================== FOOTER AUDIO RINGKAS ==================== */
 .footer-card {
-  border-radius: 20px;
-  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 18px;
+  padding: 11px 16px;
 }
 
-.footer-main-row {
+.footer-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 
 .volume-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
 }
 
 .vol-label {
-  font-size: 0.95rem;
-  line-height: 1;
+  font-size: 0.92rem;
+  flex-shrink: 0;
 }
 
 #volumeSlider {
   accent-color: var(--blue-soft);
-  width: 132px;
+  flex: 1;
+  max-width: 240px;
+  min-width: 0;
   height: 24px;
   cursor: pointer;
 }
@@ -986,10 +990,8 @@ select option {
 }
 
 .status-text {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--text-2);
-  flex: 1 1 auto;
-  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1032,7 +1034,7 @@ select option {
 
 .modal-sub {
   color: #93C5FD;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   margin-bottom: 12px;
 }
@@ -1142,7 +1144,7 @@ select option {
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
-  min-height: 36px;
+  min-height: 34px;
   cursor: pointer;
 }
 
@@ -1190,7 +1192,7 @@ select option {
 
 .evt-list-prayers {
   color: var(--amber-fg);
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   margin-top: 2px;
 }
 
@@ -1204,7 +1206,7 @@ select option {
 @media (max-width: 940px) {
   .table-head,
   .prayer-row {
-    grid-template-columns: 162px 124px 72px 64px 1fr 74px;
+    grid-template-columns: 142px 124px 72px 64px 1fr 76px;
     padding-left: 14px;
     padding-right: 14px;
     gap: 8px;
@@ -1225,60 +1227,82 @@ select option {
     max-width: 100%;
   }
 
-  /* Banner ringkas 1 baris / 2 elemen rapi */
+  /* Banner 1 baris super ringkas di HP */
   .top-banner {
-    padding: 8px 11px;
-    font-size: 0.74rem;
-    border-radius: 14px;
+    padding: 7px 10px;
+    font-size: 0.72rem;
+    border-radius: 13px;
     gap: 8px;
   }
-  .top-banner-actions .btn-sm {
-    padding: 5px 10px;
-    font-size: 0.72rem;
-    min-height: 30px;
+  .top-banner-actions .btn-xs {
+    padding: 5px 9px;
+    font-size: 0.7rem;
+    min-height: 28px;
   }
 
-  /* Hero HP: Bar atas 1 baris sejajar sempurna */
+  /* Hero HP: Fokus Jam + Countdown, langsung diikuti jadwal tanpa blok lokasi besar */
   .header-card {
-    padding: 11px 11px 12px;
+    padding: 11px 12px 11px;
+    gap: 9px;
   }
   .hero-top-row {
     gap: 6px;
   }
   .loc-pill {
-    padding: 5px 9px;
+    padding: 5px 10px;
     gap: 6px;
     flex: 1 1 auto;
     min-width: 0;
-    height: 30px;
   }
   .city-banner {
     font-size: 0.73rem;
   }
-  .icon-pill-btn {
-    width: 30px;
-    height: 30px;
-    font-size: 0.88rem;
-  }
   .audio-viz-pill {
-    height: 30px;
-    padding: 0 9px;
-    gap: 5px;
+    padding: 5px 10px;
+    gap: 6px;
   }
   .eq-bars {
-    height: 14px;
+    height: 15px;
     gap: 2px;
   }
   .eq-bars i {
-    width: 2.3px;
+    width: 2.5px;
   }
   .audio-viz-label {
-    font-size: 0.6rem;
-    letter-spacing: 0.45px;
+    font-size: 0.61rem;
+    letter-spacing: 0.5px;
   }
 
-  .hero-center {
-    padding: 8px 0 10px;
+  /* Drawer Lokasi di HP */
+  .loc-drawer {
+    padding: 10px;
+    gap: 8px;
+  }
+  .loc-drawer-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
+  }
+  .loc-search {
+    grid-column: 1 / -1;
+  }
+  .loc-drawer input[type="text"],
+  .loc-drawer select {
+    font-size: 13px;
+    padding: 6px 8px;
+    min-height: 34px;
+  }
+
+  /* Hero Center Lock-Screen iOS di HP */
+  .hero-main {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 2px 0;
+  }
+  .hero-clock-col,
+  .hero-status-col {
+    align-items: center;
   }
   .date-banner {
     font-size: 0.76rem;
@@ -1288,7 +1312,6 @@ select option {
     letter-spacing: -1px;
   }
   .countdown-box {
-    margin-top: 7px;
     padding: 5px 14px;
     gap: 8px;
   }
@@ -1299,77 +1322,41 @@ select option {
     font-size: 0.94rem;
   }
   .hero-meta-row {
-    font-size: 0.7rem;
-    margin-top: 6px;
+    justify-content: center;
+    font-size: 0.69rem;
   }
   .source-banner {
-    font-size: 0.66rem;
+    text-align: center;
+    font-size: 0.65rem;
   }
 
-  /* Kotak 1, 2, 3 pas 3 kolom utuh */
+  /* Kotak 1-2-3 1 lapis rapi tanpa terpotong di 360px-430px */
   .event-trio {
-    grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr) minmax(0, 0.86fr);
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr) minmax(0, 0.88fr);
     gap: 4px;
     padding: 4px;
-    border-radius: 14px;
+    border-radius: 13px;
   }
   .evt-box {
-    padding: 4px 3px;
-    border-radius: 10px;
+    padding: 5px 4px;
+    border-radius: 9px;
   }
   .evt-label {
-    font-size: 0.53rem;
-    letter-spacing: 0;
+    font-size: 0.52rem;
+    letter-spacing: 0.1px;
   }
   .evt-btn {
-    padding: 4px 3px;
-    font-size: 0.67rem;
-    min-height: 30px;
-    border-radius: 8px;
+    font-size: 0.68rem;
+    min-height: 20px;
   }
 
-  /* Panel Lokasi (ketika dibuka lewat pil atas) */
-  .loc-card {
-    padding: 11px 12px;
-  }
-  .loc-controls {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px;
-    align-items: end;
-  }
-  #btnAutoLoc {
-    grid-column: 1 / -1;
-    width: 100%;
-    font-size: 0.76rem;
-  }
-  .loc-search {
-    grid-column: 1 / -1;
-  }
-  .loc-field {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3px;
-    min-width: 0;
-  }
-  .loc-field label {
-    font-size: 0.7rem;
-  }
-  input[type="text"],
-  select {
-    font-size: 13.5px;
-    padding: 7px 9px;
-    min-height: 35px;
-    max-width: 100%;
-  }
-
-  /* Toolbar Tabel: STRICT 1 baris sejajar rapi */
+  /* Jadwal Sholat HP — 1 Baris Toolbar + Daftar Inset Glass Super Bersih */
   .table-toolbar {
     padding: 9px 12px;
     gap: 6px;
   }
   .table-toolbar-title {
-    font-size: 0.67rem;
+    font-size: 0.64rem;
   }
   .friday-day-badge {
     font-size: 0.58rem;
@@ -1377,22 +1364,19 @@ select option {
   }
   .btn-jumat-pill {
     padding: 4px 9px;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
   }
   .table-head {
     display: none;
   }
-
-  /* Baris Jadwal HP: Kolom kanan terkunci presisi (54px | 32px | 48px) */
   .prayer-row {
-    grid-template-columns: minmax(0, 1fr) 54px 32px 48px;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
     grid-template-areas:
       "name   time  test  alarm"
       "tarhim time  test  alarm"
       "sound  sound sound sound";
-    column-gap: 8px;
-    row-gap: 1px;
-    padding: 10px 12px;
+    gap: 1px 8px;
+    padding: 9px 12px;
     align-items: center;
   }
   .p-name {
@@ -1405,23 +1389,20 @@ select option {
     height: 26px;
     border-radius: 8px;
   }
+  .next-pill,
   .jumat-tag {
-    font-size: 0.55rem;
-    padding: 1.5px 5px;
-  }
-  .next-pill {
     font-size: 0.56rem;
-    padding: 1.5px 6px;
+    padding: 1.5px 5.5px;
   }
   .p-tarhim {
     grid-area: tarhim;
     justify-self: start;
     text-align: left;
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     margin-left: 34px;
-    line-height: 1.2;
   }
   .p-tarhim:not(.dim) {
+    justify-self: start;
     background: none;
     border: none;
     padding: 0;
@@ -1435,20 +1416,44 @@ select option {
   .p-tarhim.dim {
     display: none;
   }
+  /* Selector suara ringkas menyatu sebagai teks halus (1 ketuk langsung ganti suara!) */
+  .p-sound-cell {
+    grid-area: sound;
+    margin-left: 34px;
+    margin-top: 1px;
+    min-width: 0;
+  }
+  .p-sound-cell select {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--text-2);
+    font-size: 0.72rem;
+    padding: 1px 18px 1px 0;
+    min-height: 22px;
+    height: 22px;
+    width: auto;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  .p-sound-cell select:focus {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    padding-left: 6px;
+  }
+
   .p-time {
     grid-area: time;
     font-size: 1.12rem;
     text-align: right;
-    width: 54px;
   }
   .p-test-cell {
     grid-area: test;
-    width: 32px;
   }
   .btn-test {
-    width: 32px;
-    height: 32px;
-    min-height: 32px;
+    width: 31px;
+    height: 31px;
+    min-height: 31px;
     padding: 0;
     border-radius: 50%;
     font-size: 0.7rem;
@@ -1458,57 +1463,29 @@ select option {
   }
   .p-alarm-cell {
     grid-area: alarm;
-    justify-content: flex-end;
-    min-width: 48px;
-  }
-  .p-sound-cell {
-    grid-area: sound;
-    margin-top: 6px;
-    min-width: 0;
-  }
-  .p-sound-cell select {
-    font-size: 0.78rem;
-    padding: 6px 9px;
-    min-height: 33px;
-    border-radius: 10px;
   }
 
-  /* Compact Footer HP: Volume + Stop 1 baris rapi, status di bawahnya */
+  /* Footer 1 baris ramping di HP */
   .footer-card {
     padding: 10px 12px;
-    border-radius: 18px;
+    gap: 5px;
+    border-radius: 17px;
   }
-  .footer-main-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "vol    stop"
-      "status status";
-    gap: 7px 10px;
-    align-items: center;
-  }
-  .volume-wrap {
-    grid-area: vol;
-    width: 100%;
-    min-width: 0;
+  .footer-controls {
+    gap: 8px;
   }
   #volumeSlider {
-    flex: 1;
-    width: auto;
-    min-width: 0;
+    max-width: none;
   }
   .btn-stop {
-    grid-area: stop;
-    padding: 6px 14px;
-    min-height: 34px;
-    font-size: 0.78rem;
+    padding: 6px 12px;
+    min-height: 32px;
+    font-size: 0.74rem;
   }
   .status-text {
-    grid-area: status;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     text-align: center;
     white-space: normal;
-    line-height: 1.3;
   }
 
   .modal-box {
@@ -1524,40 +1501,35 @@ select option {
 /* Layar HP ekstra kecil (<= 365px) */
 @media (max-width: 365px) {
   .live-clock {
-    font-size: 2.4rem;
+    font-size: 2.38rem;
   }
   .evt-label {
     font-size: 0.49rem;
   }
   .evt-btn {
     font-size: 0.62rem;
-    padding: 4px 2px;
+  }
+  .btn-jumat-pill {
+    font-size: 0.61rem;
+    padding: 4px 7px;
   }
   .prayer-row {
-    grid-template-columns: minmax(0, 1fr) 50px 30px 44px;
-    column-gap: 6px;
+    gap: 1px 6px;
     padding: 9px 10px;
   }
   .p-time {
     font-size: 1.04rem;
-    width: 50px;
-  }
-  .p-test-cell {
-    width: 30px;
   }
   .btn-test {
-    width: 30px;
-    height: 30px;
-    min-height: 30px;
-  }
-  .p-alarm-cell {
-    min-width: 44px;
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
   }
   .btn-alarm.on,
   .btn-alarm.off {
-    width: 42px;
-    height: 24px;
-    min-height: 24px;
+    width: 40px;
+    height: 23px;
+    min-height: 23px;
   }
   .btn-alarm.on::after,
   .btn-alarm.off::after {
@@ -1565,6 +1537,6 @@ select option {
     height: 18px;
   }
   .btn-alarm.on::after {
-    transform: translateX(18px);
+    transform: translateX(16px);
   }
 }

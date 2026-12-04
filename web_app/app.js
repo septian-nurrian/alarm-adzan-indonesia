@@ -788,11 +788,11 @@ function setStatus(text, color = "#94A3B8") {
 function updateHeaderMeta() {
   const c = state.currentCity;
   const autoTag = state.config.autoLocation ? " • Otomatis" : "";
-  $("cityBanner").textContent = `${c.kabkota}${autoTag}`;
+  $("cityBanner").textContent = `${c.kabkota}, ${c.provinsi}${autoTag}`;
   if (state.loadedDateStr) $("dateBanner").textContent = formatDateIndo(state.loadedDateStr);
   const note = state.locationNote ? ` • ${state.locationNote}` : "";
   $("sourceBanner").textContent = `Sumber: ${state.scheduleSource}${note}`;
-  $("liveZone").textContent = `Zona ${c.zona} (UTC+${c.utc_offset})`;
+  $("liveZone").textContent = `${c.zona} (UTC+${c.utc_offset})`;
 }
 
 function syncLocationSelectors() {
@@ -802,9 +802,17 @@ function syncLocationSelectors() {
   $("selectCity").innerHTML = provCities.map((x) => `<option value="${x.kabkota}">${x.kabkota}</option>`).join("");
   $("selectCity").value = c.kabkota;
   const btn = $("btnAutoLoc");
-  btn.textContent = state.config.autoLocation ? "📍 LOKASI OTOMATIS" : "📍 LOKASI MANUAL";
+  btn.textContent = state.config.autoLocation ? "📍 Otomatis" : "📍 Manual";
   btn.classList.toggle("off", !state.config.autoLocation);
   updateHeaderMeta();
+}
+
+function setLocationDrawerOpen(open) {
+  const drawer = $("locDrawer");
+  const toggle = $("btnToggleLoc");
+  if (!drawer || !toggle) return;
+  drawer.classList.toggle("hidden", !open);
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
 function refreshJumatToolbar() {
@@ -818,18 +826,18 @@ function refreshJumatToolbar() {
   const spec = SOUND_SPEC[j.soundLabel];
   btn.classList.remove("is-silent");
   if (!j.useCustom) {
-    btn.textContent = "🕌 Atur Jumat ▾";
+    btn.textContent = "🕌 Jumat: Ikut Dzuhur ▾";
   } else if (!j.enabled) {
-    btn.textContent = "🔇 Jumat Senyap ▾";
+    btn.textContent = "🔇 Jumat: Senyap ▾";
     btn.classList.add("is-silent");
   } else if (spec?.tarhim && spec?.adzan) {
     const leadTxt = Number(j.leadMin) === 60 ? "-1j" : `-${j.leadMin}m`;
-    btn.textContent = `🕌 Jumat ${leadTxt} → Adzan ▾`;
+    btn.textContent = `🕌 Jumat: ${leadTxt} → Adzan ▾`;
   } else if (spec?.tarhim && !spec?.adzan) {
     const leadTxt = Number(j.leadMin) === 60 ? "-1j" : `-${j.leadMin}m`;
-    btn.textContent = `🕌 Jumat ${leadTxt} saja ▾`;
+    btn.textContent = `🕌 Jumat: Tarhim ${leadTxt} ▾`;
   } else {
-    btn.textContent = "🕌 Jumat Adzan saja ▾";
+    btn.textContent = "🕌 Jumat: Adzan saja ▾";
   }
 }
 
@@ -984,7 +992,7 @@ function renderScheduleTable() {
 
     const iconKey = isJumatRow ? "jumat" : p.id;
     const jumatBadge = (isJumatRow && state.config.jumat.useCustom)
-      ? `<span class="jumat-tag">Khusus</span>`
+      ? `<span class="jumat-tag" data-action="jumat-cfg" title="Ubah pengaturan khusus Jumat">Khusus</span>`
       : "";
 
     row.innerHTML = `
@@ -998,6 +1006,9 @@ function renderScheduleTable() {
       <div class="p-sound-cell"><select data-action="sound">${optsHtml}</select></div>
       <div class="p-test-cell"><button class="btn btn-test" data-action="test" data-pid="${p.id}" aria-label="Uji suara ${displayName}"><span>▶</span><span class="test-lbl">Uji</span></button></div>
     `;
+
+    const jumatTagEl = row.querySelector('[data-action="jumat-cfg"]');
+    if (jumatTagEl) jumatTagEl.addEventListener("click", openJumatModal);
 
     row.querySelector('[data-action="toggle"]').addEventListener("click", () => {
       if (isMutedOn(todayStr, p.id)) {
@@ -1457,14 +1468,14 @@ function setupTopBanner() {
   const txt = $("topBannerText");
   if (isAndroidApp()) {
     banner.classList.remove("hidden");
-    txt.textContent = "✅ Mode APK Android Aktif — Tarhim & Adzan dijadwalkan di background walau HP terkunci.";
+    txt.textContent = "✅ Mode APK aktif — alarm tetap berjalan walau HP terkunci.";
     $("btnAndroidPerm").classList.remove("hidden");
     $("btnAndroidPerm").onclick = () => {
       try { window.AndroidAlarmBridge.openAlarmPermissions(); } catch (_) {}
     };
   } else {
     banner.classList.remove("hidden");
-    txt.textContent = "💡 Klik sekali agar suara alarm otomatis aktif di browser.";
+    txt.textContent = "🔔 Aktifkan izin suara agar alarm otomatis berbunyi.";
     $("btnUnlockAudio").classList.remove("hidden");
     $("btnUnlockAudio").onclick = async () => {
       try {
@@ -1518,19 +1529,25 @@ async function init() {
   $("btnEvtDate").onclick = openCalendarModal;
   $("btnEvtPrayers").onclick = openMuteModal;
   $("btnEvtList").onclick = openEventListModal;
+  document.querySelectorAll(".evt-box[data-trigger]").forEach((box) => {
+    box.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      const targetBtn = $(box.dataset.trigger);
+      if (targetBtn) targetBtn.click();
+    });
+  });
+
   const btnJumat = $("btnJumatConfig");
   if (btnJumat) btnJumat.onclick = openJumatModal;
-  const toggleLocPanel = (forceOpen = null) => {
-    const panel = $("locPanel");
-    const pill = $("btnLocToggle");
-    if (!panel || !pill) return;
-    const willOpen = forceOpen !== null ? forceOpen : panel.classList.contains("hidden");
-    panel.classList.toggle("hidden", !willOpen);
-    pill.classList.toggle("is-open", willOpen);
-    pill.setAttribute("aria-expanded", String(willOpen));
-  };
-  if ($("btnLocToggle")) $("btnLocToggle").onclick = () => toggleLocPanel();
-  if ($("btnLocClose")) $("btnLocClose").onclick = () => toggleLocPanel(false);
+  const btnToggleLoc = $("btnToggleLoc");
+  if (btnToggleLoc) {
+    btnToggleLoc.onclick = () => {
+      const isOpen = !$("locDrawer").classList.contains("hidden");
+      setLocationDrawerOpen(!isOpen);
+    };
+  }
+  const btnCloseLoc = $("btnCloseLoc");
+  if (btnCloseLoc) btnCloseLoc.onclick = () => setLocationDrawerOpen(false);
   $("modalBackdrop").onclick = (e) => { if (e.target === $("modalBackdrop")) closeModal(); };
 
   $("btnAutoLoc").onclick = () => {
@@ -1554,6 +1571,7 @@ async function init() {
       state.config.kabkota = found.kabkota;
       saveConfig();
       syncLocationSelectors();
+      setLocationDrawerOpen(false);
       refreshSchedule(false);
     }
   });
@@ -1584,6 +1602,7 @@ async function init() {
       state.config.kabkota = found.kabkota;
       saveConfig();
       syncLocationSelectors();
+      setLocationDrawerOpen(false);
       refreshSchedule(false);
     }
   });
